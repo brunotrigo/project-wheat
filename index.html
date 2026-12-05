@@ -16,7 +16,9 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="hero.css" />
     <script src="script.js" defer></script>
+    <script src="hero.js" defer></script>
   </head>
   <body>
     <div class="bt">
@@ -156,16 +158,26 @@
       </header>
       <main>
         <section id="inicio" class="hero">
-          <video
-            class="hero__video"
-            autoplay
-            muted
-            playsinline
-            preload="metadata"
+          <div class="hero__video-wrap">
+            <video
+              class="hero__video"
+              muted
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src="assets/videos/semente-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <span
+            class="hero__frame-line hero__frame-line--horizontal hero__frame-line--hero-width"
             aria-hidden="true"
-          >
-            <source src="assets/videos/semente-hero.mp4" type="video/mp4" />
-          </video>
+          ></span>
+          <span
+            class="hero__frame-line hero__frame-line--vertical hero__frame-line--hero-height"
+            aria-hidden="true"
+          ></span>
+          <span class="hero__frame-glint" aria-hidden="true"></span>
           <div class="container">
             <div class="hero__content">
               <p class="eyebrow">Portfólio · Em crescimento</p>
@@ -188,15 +200,17 @@
         </section>
         <section class="statement">
           <div class="container">
-            <p class="eyebrow">Tecnologia com propósito</p>
-            <h2 class="statement__title">
+            <p class="eyebrow" data-reveal="up">
+              <span data-typewriter>Tecnologia com propósito</span>
+            </p>
+            <h2 class="statement__title" data-reveal="up">
               Tecnologia que transforma <em>potencial em resultado.</em>
             </h2>
           </div>
         </section>
         <section id="origem" class="section">
           <div class="container why">
-            <div class="why__badge">
+            <div class="why__badge" data-reveal="image">
               <svg
                 width="72"
                 height="72"
@@ -268,7 +282,7 @@
                 Semente → Crescimento → Colheita
               </span>
             </div>
-            <div>
+            <div data-reveal="right">
               <p class="eyebrow">01 — Origem do nome</p>
               <h2 class="section__title">Por que <em>Trigo</em>?</h2>
               <p class="section__lead">
@@ -291,8 +305,8 @@
         </section>
         <section id="sobre" class="section section--alt">
           <div class="container about">
-            <div class="avatar">[ sua foto aqui ]</div>
-            <div>
+            <div class="avatar" data-reveal="image">[ sua foto aqui ]</div>
+            <div data-reveal="right">
               <p class="eyebrow">02 — Sobre mim</p>
               <h2 class="section__title">
                 Curiosidade como <em>ponto de partida.</em>
@@ -308,7 +322,7 @@
         </section>
         <section id="aprendendo" class="section">
           <div class="container">
-            <div class="section__head">
+            <div class="section__head" data-reveal="up">
               <p class="eyebrow">03 — Conhecimentos</p>
               <h2 class="section__title">O que estou <em>aprendendo</em></h2>
               <p class="section__lead">
@@ -320,6 +334,7 @@
               <aside
                 class="learn__root"
                 aria-label="Habilidades da área escolhida"
+                data-reveal="left"
               >
                 <div class="learn__root-heading">
                   <svg
@@ -382,134 +397,137 @@
                 role="region"
                 aria-label="Detalhes de Frontend"
                 aria-live="polite"
+                data-reveal="right"
               >
-                <article class="learn__card" aria-label="HTML">
-                  <div class="learn__card-head">
-                    <div class="learn__card-name">
-                      <span class="learn__icon" aria-hidden="true">▤</span>
-                      <h3 class="learn__title">HTML</h3>
+                <noscript>
+                  <article class="learn__card" aria-label="HTML">
+                    <div class="learn__card-head">
+                      <div class="learn__card-name">
+                        <span class="learn__icon" aria-hidden="true">▤</span>
+                        <h3 class="learn__title">HTML</h3>
+                      </div>
+                      <span class="learn__status">Em estudo</span>
                     </div>
-                    <span class="learn__status">Em estudo</span>
-                  </div>
-                  <p class="card__text">
-                    Linguagem de marcação que organiza o conteúdo de uma página:
-                    títulos, textos, links, imagens e formulários.
-                  </p>
-                  <dl class="learn__detail">
-                    <div>
-                      <dt>Meu nível</dt>
-                      <dd>A definir</dd>
+                    <p class="card__text">
+                      Linguagem de marcação que organiza o conteúdo de uma página:
+                      títulos, textos, links, imagens e formulários.
+                    </p>
+                    <dl class="learn__detail">
+                      <div>
+                        <dt>Meu nível</dt>
+                        <dd>A definir</dd>
+                      </div>
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a class="learn__project" href="#inicio">
+                            Project Wheat — estrutura das seções e navegação do
+                            portfólio. ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                  <article class="learn__card" aria-label="CSS">
+                    <div class="learn__card-head">
+                      <div class="learn__card-name">
+                        <span class="learn__icon" aria-hidden="true">▤</span>
+                        <h3 class="learn__title">CSS</h3>
+                      </div>
+                      <span class="learn__status">Em estudo</span>
                     </div>
-                    <div>
-                      <dt>Na prática</dt>
-                      <dd>
-                        <a class="learn__project" href="#inicio">
-                          Project Wheat — estrutura das seções e navegação do
-                          portfólio. ↗
-                        </a>
-                      </dd>
+                    <p class="card__text">
+                      Define a aparência das páginas, incluindo cores, tipografia,
+                      espaçamento e adaptação a diferentes telas.
+                    </p>
+                    <dl class="learn__detail">
+                      <div>
+                        <dt>Meu nível</dt>
+                        <dd>A definir</dd>
+                      </div>
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a class="learn__project" href="#inicio">
+                            Project Wheat — identidade visual dourada e layouts
+                            para telas menores. ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                  <article class="learn__card" aria-label="JavaScript">
+                    <div class="learn__card-head">
+                      <div class="learn__card-name">
+                        <span class="learn__icon" aria-hidden="true">▤</span>
+                        <h3 class="learn__title">JavaScript</h3>
+                      </div>
+                      <span class="learn__status">Em estudo</span>
                     </div>
-                  </dl>
-                </article>
-                <article class="learn__card" aria-label="CSS">
-                  <div class="learn__card-head">
-                    <div class="learn__card-name">
-                      <span class="learn__icon" aria-hidden="true">▤</span>
-                      <h3 class="learn__title">CSS</h3>
+                    <p class="card__text">
+                      Linguagem que adiciona lógica e interatividade às páginas,
+                      respondendo às ações de quem navega.
+                    </p>
+                    <dl class="learn__detail">
+                      <div>
+                        <dt>Meu nível</dt>
+                        <dd>A definir</dd>
+                      </div>
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a class="learn__project" href="#aprendendo">
+                            Project Wheat — seleção de áreas de estudo e menu
+                            para celular. ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                  <article class="learn__card" aria-label="React">
+                    <div class="learn__card-head">
+                      <div class="learn__card-name">
+                        <span class="learn__icon" aria-hidden="true">▤</span>
+                        <h3 class="learn__title">React</h3>
+                      </div>
+                      <span class="learn__status">Em estudo</span>
                     </div>
-                    <span class="learn__status">Em estudo</span>
-                  </div>
-                  <p class="card__text">
-                    Define a aparência das páginas, incluindo cores, tipografia,
-                    espaçamento e adaptação a diferentes telas.
-                  </p>
-                  <dl class="learn__detail">
-                    <div>
-                      <dt>Meu nível</dt>
-                      <dd>A definir</dd>
-                    </div>
-                    <div>
-                      <dt>Na prática</dt>
-                      <dd>
-                        <a class="learn__project" href="#inicio">
-                          Project Wheat — identidade visual dourada e layouts
-                          para telas menores. ↗
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-                <article class="learn__card" aria-label="JavaScript">
-                  <div class="learn__card-head">
-                    <div class="learn__card-name">
-                      <span class="learn__icon" aria-hidden="true">▤</span>
-                      <h3 class="learn__title">JavaScript</h3>
-                    </div>
-                    <span class="learn__status">Em estudo</span>
-                  </div>
-                  <p class="card__text">
-                    Linguagem que adiciona lógica e interatividade às páginas,
-                    respondendo às ações de quem navega.
-                  </p>
-                  <dl class="learn__detail">
-                    <div>
-                      <dt>Meu nível</dt>
-                      <dd>A definir</dd>
-                    </div>
-                    <div>
-                      <dt>Na prática</dt>
-                      <dd>
-                        <a class="learn__project" href="#aprendendo">
-                          Project Wheat — seleção de áreas de estudo e menu
-                          para celular. ↗
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-                <article class="learn__card" aria-label="React">
-                  <div class="learn__card-head">
-                    <div class="learn__card-name">
-                      <span class="learn__icon" aria-hidden="true">▤</span>
-                      <h3 class="learn__title">React</h3>
-                    </div>
-                    <span class="learn__status">Em estudo</span>
-                  </div>
-                  <p class="card__text">
-                    Biblioteca para construir interfaces com componentes
-                    reutilizáveis e atualizar a tela quando os dados mudam.
-                  </p>
-                  <dl class="learn__detail">
-                    <div>
-                      <dt>Meu nível</dt>
-                      <dd>A definir</dd>
-                    </div>
-                    <div>
-                      <dt>Na prática</dt>
-                      <dd>
-                        <a class="learn__project" href="#aprendendo">
-                          Project Wheat — versão online com seleção de
-                          habilidades em componentes. ↗
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
+                    <p class="card__text">
+                      Biblioteca para construir interfaces com componentes
+                      reutilizáveis e atualizar a tela quando os dados mudam.
+                    </p>
+                    <dl class="learn__detail">
+                      <div>
+                        <dt>Meu nível</dt>
+                        <dd>A definir</dd>
+                      </div>
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a class="learn__project" href="#aprendendo">
+                            Project Wheat — versão online com seleção de
+                            habilidades em componentes. ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                </noscript>
               </div>
             </div>
           </div>
         </section>
         <section id="projetos" class="section section--alt">
           <div class="container">
-            <div class="section__head">
+            <div class="section__head" data-reveal="up">
               <p class="eyebrow">04 — Portfólio</p>
               <h2 class="section__title">Da teoria <em>à prática.</em></h2>
               <p class="section__lead">
                 Os projetos serão adicionados aqui conforme forem concluídos.
               </p>
             </div>
-            <div class="grid grid--3">
-              <article class="card">
+            <div class="grid grid--3" data-stagger>
+              <article class="card" data-reveal="up">
                 <span class="placeholder">Projeto provisório</span>
                 <h3 class="card__title">Nome do projeto 1</h3>
                 <p class="card__text">
@@ -525,7 +543,7 @@
                   ><span>Ver online (adicionar)</span>
                 </div>
               </article>
-              <article class="card">
+              <article class="card" data-reveal="up">
                 <span class="placeholder">Projeto provisório</span>
                 <h3 class="card__title">Nome do projeto 2</h3>
                 <p class="card__text">
@@ -541,7 +559,7 @@
                   ><span>Ver online (adicionar)</span>
                 </div>
               </article>
-              <article class="card">
+              <article class="card" data-reveal="up">
                 <span class="placeholder">Projeto provisório</span>
                 <h3 class="card__title">Nome do projeto 3</h3>
                 <p class="card__text">
@@ -562,26 +580,26 @@
         </section>
         <section id="evolucao" class="section">
           <div class="container">
-            <div class="section__head">
+            <div class="section__head" data-reveal="up">
               <p class="eyebrow">05 — Linha do tempo</p>
               <h2 class="section__title">Uma evolução <em>por vez.</em></h2>
             </div>
-            <ol class="timeline">
-              <li>
+            <ol class="timeline" data-stagger>
+              <li data-reveal="up">
                 <time>2024</time>
                 <h3 class="card__title">Primeiros estudos</h3>
                 <p class="card__text">
                   Lógica de programação e fundamentos da web.
                 </p>
               </li>
-              <li>
+              <li data-reveal="up">
                 <time>2025</time>
                 <h3 class="card__title">Primeiros projetos</h3>
                 <p class="card__text">
                   Páginas e pequenos sistemas colocando a teoria em prática.
                 </p>
               </li>
-              <li>
+              <li data-reveal="up">
                 <time>2026</time>
                 <h3 class="card__title">Portfólio profissional</h3>
                 <p class="card__text">
@@ -589,7 +607,7 @@
                   contínua.
                 </p>
               </li>
-              <li>
+              <li data-reveal="up">
                 <time>Próximo</time>
                 <h3 class="card__title">O que vem aí</h3>
                 <p class="card__text">
@@ -601,15 +619,15 @@
         </section>
         <section id="laboratorio" class="section section--alt">
           <div class="container">
-            <div class="section__head">
+            <div class="section__head" data-reveal="up">
               <p class="eyebrow">06 — Laboratório</p>
               <h2 class="section__title">Campo de <em>Testes</em></h2>
               <p class="section__lead">
                 Pequenos experimentos e estudos práticos.
               </p>
             </div>
-            <div class="grid grid--2">
-              <article class="card">
+            <div class="grid grid--2" data-stagger>
+              <article class="card" data-reveal="up">
                 <div class="code">const experimento1 = {
   status: "em breve",
 };</div>
@@ -618,7 +636,7 @@
                   Espaço reservado para um estudo ou teste rápido.
                 </p>
               </article>
-              <article class="card">
+              <article class="card" data-reveal="up">
                 <div class="code">const experimento2 = {
   status: "em breve",
 };</div>
@@ -632,7 +650,7 @@
         </section>
         <section id="contato" class="section">
           <div class="container contact">
-            <div class="section__head">
+            <div class="section__head" data-reveal="up">
               <p class="eyebrow" style="justify-content: center">
                 07 — Contato
               </p>
@@ -643,18 +661,18 @@
                 Preencha os links abaixo com seus contatos reais.
               </p>
             </div>
-            <ul class="contact__list">
-              <li>
+            <ul class="contact__list" data-stagger>
+              <li data-reveal="up">
                 <a class="btn btn--primary" href="mailto:seuemail@exemplo.com">
                   E-mail
                 </a>
               </li>
-              <li>
+              <li data-reveal="up">
                 <a class="btn btn--outline" href="#contato">
                   GitHub (adicionar)
                 </a>
               </li>
-              <li>
+              <li data-reveal="up">
                 <a class="btn btn--outline" href="#contato">
                   LinkedIn (adicionar)
                 </a>

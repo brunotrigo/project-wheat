@@ -102,9 +102,6 @@ const areasDeAprendizagem = [
     ],
   },
 ];
-const heroVideo = document.querySelector(".hero__video");
-if (heroVideo) heroVideo.playbackRate = 0.65;
-
 const botaoMenu = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#menu");
 
@@ -176,3 +173,68 @@ function mostrarAprendizagem() {
 }
 seletor?.addEventListener("change", mostrarAprendizagem);
 mostrarAprendizagem();
+
+const revealTargets = document.querySelectorAll("[data-reveal]");
+const typewriterTargets = document.querySelectorAll("[data-typewriter]");
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+);
+const finishTypewriter = (event) => {
+  if (event.animationName !== "wheat-typewriter") return;
+  const target = event.currentTarget;
+  target.classList.add("is-typed");
+  target.removeEventListener("animationend", finishTypewriter);
+  target.removeEventListener("animationcancel", finishTypewriter);
+};
+typewriterTargets.forEach((target) => {
+  target.addEventListener("animationend", finishTypewriter);
+  target.addEventListener("animationcancel", finishTypewriter);
+});
+
+if (
+  revealTargets.length &&
+  "IntersectionObserver" in window &&
+  !prefersReducedMotion.matches
+) {
+  document.querySelectorAll("[data-stagger]").forEach((group) => {
+    Array.from(group.children).forEach((item, index) => {
+      if (item.hasAttribute("data-reveal")) {
+        item.style.setProperty(
+          "--reveal-delay",
+          `${Math.min(index * 90, 270)}ms`,
+        );
+      }
+    });
+  });
+
+  const resetTimers = new WeakMap();
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const target = entry.target;
+        const pendingReset = resetTimers.get(target);
+        if (pendingReset !== undefined) {
+          window.clearTimeout(pendingReset);
+          resetTimers.delete(target);
+        }
+
+        if (entry.isIntersecting) {
+          target.classList.add("is-visible");
+          return;
+        }
+
+        if (!target.classList.contains("is-visible")) return;
+        resetTimers.set(
+          target,
+          window.setTimeout(() => {
+            target.classList.remove("is-visible");
+            resetTimers.delete(target);
+          }, 120),
+        );
+      });
+    },
+    { threshold: 0 },
+  );
+  revealTargets.forEach((target) => revealObserver.observe(target));
+  document.documentElement.classList.add("motion-ready");
+}
