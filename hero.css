@@ -325,7 +325,7 @@
     height: 26px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .destaque {
     height: 100svh;
     min-height: 100svh;
