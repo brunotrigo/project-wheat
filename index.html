@@ -305,7 +305,10 @@
         </section>
         <section id="sobre" class="section section--alt">
           <div class="container about">
-            <div class="avatar" data-reveal="image">[ sua foto aqui ]</div>
+            <div class="avatar" data-reveal="image" alt="Sua imagem">
+              <img src="assets/img/autor.jpg" alt="Sua imagem">
+            </div>
+            
             <div data-reveal="right">
               <p class="eyebrow">02 — Sobre mim</p>
               <h2 class="section__title">
@@ -313,9 +316,12 @@
               </h2>
               <span class="placeholder">Texto provisório</span>
               <p class="section__lead">
-                Sou Bruno da Silva Trigo, estudante e desenvolvedor em formação.
-                Escreva aqui sua apresentação pessoal: como começou na
-                tecnologia, o que te motiva e quais são seus objetivos.
+                <b>Sou Bruno da Silva Trigo</b>, sou estudante de Análise e Desenvolvimento de Sistemas e estou construindo minha trajetória na programação por meio de projetos práticos e aprendizado contínuo.
+                Tenho interesse em <b>desenvolvimento de software</b>, principalmente na <b>criação de aplicações web</b> e sistemas que resolvam problemas reais. Gosto de entender como cada parte de um projeto funciona, 
+                desde a lógica por trás do código até sua estrutura e organização.
+                Atualmente, estou ampliando meus conhecimentos em lógica de programação, JavaScript, Node.js, bancos de dados e desenvolvimento web. Também tenho interesse em aprender sobre **cibersegurança**, 
+                explorando os conceitos e as práticas que ajudam a proteger sistemas, aplicações e informações.
+                Busco transformar cada aprendizado em experiência prática e evoluir continuamente como profissional da tecnologia.
               </p>
             </div>
           </div>
@@ -326,8 +332,8 @@
               <p class="eyebrow">03 — Conhecimentos</p>
               <h2 class="section__title">O que estou <em>aprendendo</em></h2>
               <p class="section__lead">
-                Uma trilha contínua: fundamentos sólidos hoje, novas frentes
-                amanhã.
+                O que estou aprendendo na prática, onde aplico cada conhecimento
+                e em que etapa estou.
               </p>
             </div>
             <div class="learn">
@@ -366,11 +372,13 @@
                 <select id="learning-area" class="learn__select">
                   <option value="Frontend" selected="">Frontend</option>
                   <option value="Backend">Backend</option>
-                  <option value="Cloud">Cloud</option>
-                  <option value="Inteligência artificial">
-                    Inteligência artificial
+                  <option value="Banco de dados">Banco de dados</option>
+                  <option value="Desenvolvimento de jogos">
+                    Desenvolvimento de jogos
                   </option>
-                  <option value="Automação">Automação</option>
+                  <option value="Qualidade e organização">
+                    Qualidade e organização
+                  </option>
                 </select>
                 <div
                   aria-live="polite"
@@ -382,10 +390,8 @@
                     class="learn__skills"
                     aria-label="Habilidades de Frontend"
                   >
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>React</li>
+                    <li>HTML5 e CSS3</li>
+                    <li>JavaScript e eventos</li>
                   </ul>
                 </div>
                 <span class="learn__root-sub learn__root-footer"
@@ -400,113 +406,69 @@
                 data-reveal="right"
               >
                 <noscript>
-                  <article class="learn__card" aria-label="HTML">
+                  <article class="learn__card" aria-label="HTML5 e CSS3">
                     <div class="learn__card-head">
                       <div class="learn__card-name">
                         <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">HTML</h3>
+                        <h3 class="learn__title">HTML5 e CSS3</h3>
                       </div>
-                      <span class="learn__status">Em estudo</span>
+                      <span class="learn__status">Em desenvolvimento</span>
                     </div>
                     <p class="card__text">
-                      Linguagem de marcação que organiza o conteúdo de uma página:
-                      títulos, textos, links, imagens e formulários.
+                      Estruturo interfaces com HTML e ajusto apresentação e
+                      responsividade com CSS, aplicando esses fundamentos nas
+                      páginas dos dois projetos.
                     </p>
                     <dl class="learn__detail">
                       <div>
-                        <dt>Meu nível</dt>
-                        <dd>A definir</dd>
-                      </div>
-                      <div>
                         <dt>Na prática</dt>
                         <dd>
-                          <a class="learn__project" href="#inicio">
-                            Project Wheat — estrutura das seções e navegação do
-                            portfólio. ↗
+                          <a
+                            class="learn__project"
+                            href="https://github.com/brunotrigoa-agente01/calculadora-"
+                          >
+                            Calculadora ↗
+                          </a>
+                          ·
+                          <a
+                            class="learn__project"
+                            href="https://github.com/brunogeass200-ux/aula_game_front"
+                          >
+                            Game ↗
                           </a>
                         </dd>
                       </div>
                     </dl>
                   </article>
-                  <article class="learn__card" aria-label="CSS">
+                  <article class="learn__card" aria-label="JavaScript e eventos">
                     <div class="learn__card-head">
                       <div class="learn__card-name">
                         <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">CSS</h3>
+                        <h3 class="learn__title">JavaScript e eventos</h3>
                       </div>
-                      <span class="learn__status">Em estudo</span>
+                      <span class="learn__status">Em desenvolvimento</span>
                     </div>
                     <p class="card__text">
-                      Define a aparência das páginas, incluindo cores, tipografia,
-                      espaçamento e adaptação a diferentes telas.
+                      Uso JavaScript para conectar controles e atualizações de
+                      interface: eventos de entrada na calculadora e comandos
+                      por teclado ou toque no game.
                     </p>
                     <dl class="learn__detail">
                       <div>
-                        <dt>Meu nível</dt>
-                        <dd>A definir</dd>
-                      </div>
-                      <div>
                         <dt>Na prática</dt>
                         <dd>
-                          <a class="learn__project" href="#inicio">
-                            Project Wheat — identidade visual dourada e layouts
-                            para telas menores. ↗
+                          <a
+                            class="learn__project"
+                            href="https://github.com/brunotrigoa-agente01/calculadora-"
+                          >
+                            Calculadora ↗
                           </a>
-                        </dd>
-                      </div>
-                    </dl>
-                  </article>
-                  <article class="learn__card" aria-label="JavaScript">
-                    <div class="learn__card-head">
-                      <div class="learn__card-name">
-                        <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">JavaScript</h3>
-                      </div>
-                      <span class="learn__status">Em estudo</span>
-                    </div>
-                    <p class="card__text">
-                      Linguagem que adiciona lógica e interatividade às páginas,
-                      respondendo às ações de quem navega.
-                    </p>
-                    <dl class="learn__detail">
-                      <div>
-                        <dt>Meu nível</dt>
-                        <dd>A definir</dd>
-                      </div>
-                      <div>
-                        <dt>Na prática</dt>
-                        <dd>
-                          <a class="learn__project" href="#aprendendo">
-                            Project Wheat — seleção de áreas de estudo e menu
-                            para celular. ↗
-                          </a>
-                        </dd>
-                      </div>
-                    </dl>
-                  </article>
-                  <article class="learn__card" aria-label="React">
-                    <div class="learn__card-head">
-                      <div class="learn__card-name">
-                        <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">React</h3>
-                      </div>
-                      <span class="learn__status">Em estudo</span>
-                    </div>
-                    <p class="card__text">
-                      Biblioteca para construir interfaces com componentes
-                      reutilizáveis e atualizar a tela quando os dados mudam.
-                    </p>
-                    <dl class="learn__detail">
-                      <div>
-                        <dt>Meu nível</dt>
-                        <dd>A definir</dd>
-                      </div>
-                      <div>
-                        <dt>Na prática</dt>
-                        <dd>
-                          <a class="learn__project" href="#aprendendo">
-                            Project Wheat — versão online com seleção de
-                            habilidades em componentes. ↗
+                          ·
+                          <a
+                            class="learn__project"
+                            href="https://github.com/brunogeass200-ux/aula_game_front"
+                          >
+                            Game ↗
                           </a>
                         </dd>
                       </div>

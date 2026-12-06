@@ -1,39 +1,32 @@
+const projetosDeEstudo = {
+  calculadora: {
+    nome: "Calculadora",
+    endereco: "https://github.com/brunotrigoa-agente01/calculadora-",
+  },
+  game: {
+    nome: "Game",
+    endereco: "https://github.com/brunogeass200-ux/aula_game_front",
+  },
+};
+
 const areasDeAprendizagem = [
   {
     titulo: "Frontend",
     icone: "▤",
     habilidades: [
       {
-        nome: "HTML",
+        nome: "HTML5 e CSS3",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Linguagem de marcação que organiza o conteúdo de uma página: títulos, textos, links, imagens e formulários.",
-        projeto:
-          "Project Wheat — estrutura das seções e navegação do portfólio.",
-        endereco: "#inicio",
+          "Estruturo interfaces com HTML e ajusto apresentação e responsividade com CSS, aplicando esses fundamentos nas páginas dos dois projetos.",
+        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.game],
       },
       {
-        nome: "CSS",
+        nome: "JavaScript e eventos",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Define a aparência das páginas, incluindo cores, tipografia, espaçamento e adaptação a diferentes telas.",
-        projeto:
-          "Project Wheat — identidade visual dourada e layouts para telas menores.",
-        endereco: "#inicio",
-      },
-      {
-        nome: "JavaScript",
-        resumo:
-          "Linguagem que adiciona lógica e interatividade às páginas, respondendo às ações de quem navega.",
-        projeto:
-          "Project Wheat — seleção de áreas de estudo e menu para celular.",
-        endereco: "#aprendendo",
-      },
-      {
-        nome: "React",
-        resumo:
-          "Biblioteca para construir interfaces com componentes reutilizáveis e atualizar a tela quando os dados mudam.",
-        projeto:
-          "Project Wheat — versão online com seleção de habilidades em componentes.",
-        endereco: "#aprendendo",
+          "Uso JavaScript para conectar controles e atualizações de interface: eventos de entrada na calculadora e comandos por teclado ou toque no game.",
+        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.game],
       },
     ],
   },
@@ -42,62 +35,99 @@ const areasDeAprendizagem = [
     icone: "◫",
     habilidades: [
       {
-        nome: "Node.js",
+        nome: "Node.js, CommonJS e módulos",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Ambiente que executa JavaScript fora do navegador, usado para construir serviços e aplicações no servidor.",
+          "Monto o servidor da calculadora em Node.js e separo responsabilidades em módulos CommonJS para cálculo, histórico, banco e rotas.",
+        projetos: [projetosDeEstudo.calculadora],
       },
       {
-        nome: "APIs",
+        nome: "Servidor HTTP e rotas",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Interfaces que permitem a comunicação entre sistemas, com solicitações e respostas de dados.",
-      },
-      {
-        nome: "Banco de Dados",
-        resumo:
-          "Sistemas que organizam, armazenam e permitem consultar informações de uma aplicação.",
-      },
-    ],
-  },
-  {
-    titulo: "Cloud",
-    icone: "☁",
-    habilidades: [
-      {
-        nome: "Azure",
-        resumo:
-          "Plataforma de nuvem da Microsoft com serviços para hospedar aplicações, armazenar dados e gerenciar infraestrutura.",
+          "Crio rotas GET e POST, leio parâmetros e JSON, valido requisições e retorno respostas HTTP com status adequado.",
+        projetos: [projetosDeEstudo.calculadora],
       },
     ],
   },
   {
-    titulo: "Inteligência artificial",
-    icone: "✦",
+    titulo: "Banco de dados",
+    icone: "▦",
     habilidades: [
       {
-        nome: "OpenAI",
+        nome: "MySQL, SQL e modelagem",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Ferramentas e modelos de inteligência artificial que podem ser integrados a aplicações para trabalhar com texto e outros conteúdos.",
+          "Estruturo tabelas de usuários e cálculos, relaciono registros e pratico consultas parametrizadas para inserir e recuperar dados.",
+        projetos: [projetosDeEstudo.calculadora],
+      },
+      {
+        nome: "Integração Node.js com MySQL",
+        nivel: "Em desenvolvimento",
+        resumo:
+          "Conecto o servidor ao MySQL com mysql2/promise, usando pool e operações assíncronas para persistir e consultar cálculos.",
+        projetos: [projetosDeEstudo.calculadora],
       },
     ],
   },
   {
-    titulo: "Automação",
-    icone: "⌘",
+    titulo: "Desenvolvimento de jogos",
+    icone: "▣",
     habilidades: [
       {
-        nome: "Scripts",
+        nome: "Canvas 2D e animação de sprites",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Pequenos programas que executam sequências de tarefas para reduzir trabalho manual e repetitivo.",
+          "Desenho cenário e personagem no Canvas 2D e alterno quadros de sprites para representar corrida, salto, queda e aterrissagem.",
+        projetos: [projetosDeEstudo.game],
       },
       {
-        nome: "Fluxos",
+        nome: "Gravidade e movimentação",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Sequências de etapas, condições e ações que organizam a execução automática de um processo.",
+          "Aplico gravidade e velocidade para controlar saltos, queda e aterrissagem do personagem durante o loop do jogo.",
+        projetos: [projetosDeEstudo.game],
       },
       {
-        nome: "Integrações",
+        nome: "Colisões e hitboxes",
+        nivel: "Em desenvolvimento",
         resumo:
-          "Conexões entre ferramentas e serviços para trocar informações e executar tarefas em conjunto.",
+          "Ajusto áreas de colisão de obstáculos e itens para detectar contatos com o personagem, considerando a parte visível dos sprites.",
+        projetos: [projetosDeEstudo.game],
+      },
+      {
+        nome: "Lógica, estados e pontuação",
+        nivel: "Em desenvolvimento",
+        resumo:
+          "Organizo condições, repetições e funções no loop do jogo; controlo início, partida e fim, além da pontuação e do recorde local.",
+        projetos: [projetosDeEstudo.game],
+      },
+    ],
+  },
+  {
+    titulo: "Qualidade e organização",
+    icone: "✓",
+    habilidades: [
+      {
+        nome: "Testes automatizados",
+        nivel: "Em desenvolvimento",
+        resumo:
+          "Pratico testes para a lógica, as rotas, a interface e o acesso ao banco, usando dependências simuladas quando necessário.",
+        projetos: [projetosDeEstudo.calculadora],
+      },
+      {
+        nome: "Validação e tratamento de erros",
+        nivel: "Em desenvolvimento",
+        resumo:
+          "Valido entradas, formatos e limites, e trato erros de cálculo e persistência com respostas e avisos adequados.",
+        projetos: [projetosDeEstudo.calculadora],
+      },
+      {
+        nome: "Variáveis de ambiente",
+        nivel: "Praticando",
+        resumo:
+          "Pratico a configuração do servidor e do MySQL com variáveis de ambiente e dotenv, mantendo credenciais fora do código.",
+        projetos: [projetosDeEstudo.calculadora],
       },
     ],
   },
@@ -148,24 +178,25 @@ function mostrarAprendizagem() {
       const icone = criarElemento("span", "learn__icon", area.icone);
       icone.setAttribute("aria-hidden", "true");
       nome.append(icone, criarElemento("h3", "learn__title", habilidade.nome));
-      cabecalho.append(nome, criarElemento("span", "learn__status", "Em estudo"));
-      const detalhes = criarElemento("dl", "learn__detail");
-      const nivel = criarElemento("div", "");
-      nivel.append(
-        criarElemento("dt", "", "Meu nível"),
-        criarElemento("dd", "", "A definir"),
+      cabecalho.append(
+        nome,
+        criarElemento("span", "learn__status", habilidade.nivel),
       );
+      const detalhes = criarElemento("dl", "learn__detail");
       const pratica = criarElemento("div", "");
-      const exemplo = criarElemento("dd", "");
-      if (habilidade.projeto && habilidade.endereco) {
-        const link = criarElemento("a", "learn__project", habilidade.projeto + " ↗");
-        link.href = habilidade.endereco;
-        exemplo.append(link);
-      } else {
-        exemplo.textContent = "Projeto ainda não informado.";
-      }
-      pratica.append(criarElemento("dt", "", "Na prática"), exemplo);
-      detalhes.append(nivel, pratica);
+      const exemplos = criarElemento("dd", "");
+      habilidade.projetos.forEach((projeto, indice) => {
+        if (indice > 0) exemplos.append(document.createTextNode(" · "));
+        const link = criarElemento(
+          "a",
+          "learn__project",
+          projeto.nome + " ↗",
+        );
+        link.href = projeto.endereco;
+        exemplos.append(link);
+      });
+      pratica.append(criarElemento("dt", "", "Na prática"), exemplos);
+      detalhes.append(pratica);
       card.append(cabecalho, criarElemento("p", "card__text", habilidade.resumo), detalhes);
       return card;
     }),

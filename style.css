@@ -521,14 +521,21 @@ body.bt,
 }
 .avatar {
   aspect-ratio: 1;
-  border-radius: 20px;
-  border: 1px dashed var(--bt-line-gold);
+  border-radius: 50%;
+  border: 1.5px dashed var(--bt-line-gold);
   display: grid;
   place-items: center;
   color: var(--bt-muted);
   font-family: var(--bt-font-mono);
   font-size: 13px;
   background: var(--bt-surface);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+
 }
 
 /* Aprendendo (árvore de conhecimentos) */
