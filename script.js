@@ -359,3 +359,13 @@ if (
   alvosRevelacao.forEach((alvo) => observadorRevelacao.observe(alvo));
   document.documentElement.classList.add("movimento-pronto");
 }
+
+const cabecalho = document.querySelector(".cabecalho");
+if (cabecalho) {
+  const atualizarCabecalho = () => {
+    cabecalho.classList.toggle("cabecalho--rolado", window.scrollY > 24);
+  };
+
+  atualizarCabecalho();
+  window.addEventListener("scroll", atualizarCabecalho, { passive: true });
+}

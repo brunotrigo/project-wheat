@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="hero.css" />
     <script src="script.js" defer></script>
-    <script src="hero.js" defer></script>
   </head>
   <body>
     <div class="bt">
@@ -137,13 +136,13 @@
                   Projetos
                 </a>
               </li>
-              <li>
+              <li hidden>
                 <a href="#evolucao">
                   <span class="navegacao__numero">05</span>
                   Evolução
                 </a>
               </li>
-              <li>
+              <li hidden>
                 <a href="#laboratorio">
                   <span class="navegacao__numero">06</span>
                   Laboratório
@@ -158,26 +157,13 @@
       </header>
       <main>
         <section id="inicio" class="destaque">
-          <div class="destaque__envoltorio-video">
-            <video
-              class="destaque__video"
-              muted
-              playsinline
-              preload="metadata"
-              aria-hidden="true"
-            >
-              <source src="assets/videos/semente-hero.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <span
-            class="destaque__linha-moldura destaque__linha-moldura--horizontal destaque__linha-moldura--largura"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="destaque__linha-moldura destaque__linha-moldura--vertical destaque__linha-moldura--altura"
-            aria-hidden="true"
-          ></span>
-          <span class="destaque__brilho-moldura" aria-hidden="true"></span>
+          <img
+            class="destaque__imagem"
+            src="assets/hero-wheat.png"
+            alt=""
+            width="1792"
+            height="1008"
+          />
           <div class="limite-conteudo">
             <div class="destaque__conteudo">
               <p class="rotulo">Portfólio · Em crescimento</p>
@@ -482,7 +468,7 @@
                 Os projetos serão adicionados aqui conforme forem concluídos.
               </p>
             </div>
-            <div class="grade grade--3" data-escalonar>
+            <div class="grade grade--2" data-escalonar>
               <article class="cartao" data-revelar="cima">
                 <span class="aviso-provisorio">Projeto provisório</span>
                 <h3 class="cartao__titulo">Nome do projeto 1</h3>
@@ -515,26 +501,10 @@
                   ><span>Ver online (adicionar)</span>
                 </div>
               </article>
-              <article class="cartao" data-revelar="cima">
-                <span class="aviso-provisorio">Projeto provisório</span>
-                <h3 class="cartao__titulo">Nome do projeto 3</h3>
-                <p class="cartao__texto">
-                  Descreva aqui o objetivo do projeto e o que você aprendeu ao
-                  construí-lo.
-                </p>
-                <ul class="etiquetas">
-                  <li>Tecnologia</li>
-                  <li>Tecnologia</li>
-                </ul>
-                <div class="cartao__acoes">
-                  <span>Link do código (adicionar)</span>
-                  <span>Ver online (adicionar)</span>
-                </div>
-              </article>
             </div>
           </div>
         </section>
-        <section id="evolucao" class="secao">
+        <section id="evolucao" class="secao" hidden>
           <div class="limite-conteudo">
             <div class="secao__cabecalho" data-revelar="cima">
               <p class="rotulo">05 — Linha do tempo</p>
@@ -573,7 +543,7 @@
             </ol>
           </div>
         </section>
-        <section id="laboratorio" class="secao secao--alternativa">
+        <section id="laboratorio" class="secao secao--alternativa" hidden>
           <div class="limite-conteudo">
             <div class="secao__cabecalho" data-revelar="cima">
               <p class="rotulo">06 — Laboratório</p>
@@ -608,7 +578,7 @@
           <div class="limite-conteudo contato">
             <div class="secao__cabecalho" data-revelar="cima">
               <p class="rotulo" style="justify-content: center">
-                07 — Contato
+                05 — Contato
               </p>
               <h2 class="secao__titulo">
                 Vamos construir <em>o próximo passo.</em>
