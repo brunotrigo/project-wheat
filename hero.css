@@ -287,3 +287,29 @@
     animation: none !important;
   }
 }
+
+@media (max-width: 768px) {
+  /* Ocultar linhas decorativas */
+  .hero__frame-line,
+  .hero__frame-glint {
+    display: none;
+  }
+
+  /* Vídeo ocupando todo o Hero */
+  .hero__video-wrap {
+    opacity: 0.1;
+    
+    transform: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__video {
+   
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
