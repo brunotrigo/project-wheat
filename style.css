@@ -151,7 +151,6 @@ body.bt,
 }
 .cabecalho--rolado {
   background: var(--bt-fundo-cabecalho-rolagem);
-  backdrop-filter: blur(14px);
   border-bottom-color: var(--bt-linha);
 }
 .cabecalho:focus-within,
@@ -227,7 +226,7 @@ body.bt,
   font-size: 12.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bt-suave);
+  color: white;
   transition: color 0.2s;
 }
 .navegacao__lista a:hover {

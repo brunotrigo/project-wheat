@@ -157,17 +157,34 @@
       </header>
       <main>
         <section id="inicio" class="destaque">
-          <img
-            class="destaque__imagem"
-            src="assets/hero-wheat.png"
-            alt=""
-            width="1792"
-            height="1008"
-          />
+          <div
+            class="destaque__imagem-camada destaque__imagem-camada--superior"
+            aria-hidden="true"
+          >
+            <img
+              class="destaque__imagem"
+              src="assets/Trigo Dourado em Ascensão Digital.png"
+              alt=""
+              width="1792"
+              height="1008"
+            />
+          </div>
+          <div
+            class="destaque__imagem-camada destaque__imagem-camada--inferior"
+            aria-hidden="true"
+          >
+            <img
+              class="destaque__imagem"
+              src="assets/Trigo Dourado em Ascensão Digital.png"
+              alt=""
+              width="1792"
+              height="1008"
+            />
+          </div>
           <div class="limite-conteudo">
             <div class="destaque__conteudo">
               <p class="rotulo">Portfólio · Em crescimento</p>
-              <h1 class="destaque__titulo">Bruno <span>Trigo.</span></h1>
+              <h1 class="destaque__titulo"><span class="destaque__titulo-primeira-linha">Bruno</span> <span>Trigo.</span></h1>
               <p class="destaque__texto">
                 Todo trigo começa como semente. Estou aprendendo a desenvolver
                 sistemas, e cada projeto aqui é uma etapa desse crescimento.
@@ -182,6 +199,63 @@
                 <li>Inteligência artificial</li>
               </ul>
             </div>
+          </div>
+          <div
+            class="destaque__tecnologias"
+            data-carrossel-tecnologias
+            role="group"
+            aria-label="Tecnologias em destaque"
+            aria-roledescription="carrossel"
+          >
+            <button
+              class="destaque__tecnologias-controle"
+              type="button"
+              data-tecnologias-anterior
+              aria-label="Tecnologias anteriores"
+              aria-controls="destaque-tecnologias-lista"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <div
+              class="destaque__tecnologias-janela"
+              id="destaque-tecnologias-lista"
+              tabindex="0"
+              aria-label="Lista de tecnologias disponíveis"
+            >
+              <ul class="destaque__tecnologias-lista">
+                <li class="destaque__tecnologia">
+                  <img src="assets/icone/JS.svg" alt="JavaScript" width="36" height="36" />
+                  <span aria-hidden="true">JavaScript</span>
+                </li>
+                <li class="destaque__tecnologia">
+                  <img src="assets/icone/node-js.svg" alt="Node.js" width="36" height="36" />
+                  <span aria-hidden="true">Node.js</span>
+                </li>
+                <li class="destaque__tecnologia">
+                  <img src="assets/icone/my-sql.svg" alt="MySQL" width="36" height="36" />
+                  <span aria-hidden="true">MySQL</span>
+                </li>
+                <li class="destaque__tecnologia">
+                  <img src="assets/icone/git.svg" alt="GitHub" width="36" height="36" />
+                  <span aria-hidden="true">GitHub</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              class="destaque__tecnologias-controle"
+              type="button"
+              data-tecnologias-proxima
+              aria-label="Próximas tecnologias"
+              aria-controls="destaque-tecnologias-lista"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
           </div>
         </section>
         <section class="frase-destaque">
