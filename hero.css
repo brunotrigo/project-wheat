@@ -329,7 +329,7 @@
   .destaque {
     height: 100svh;
     min-height: 100svh;
-    padding-top: 0;
+   
   }
 
   .destaque > .limite-conteudo {
@@ -337,8 +337,13 @@
   }
 
   .destaque__conteudo {
-    max-width: 50%;
-    padding: 96px 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 24px 0 ;
+    transform: translateY(-100px);
   }
 
   .destaque__titulo {
@@ -347,6 +352,11 @@
 
   .destaque__texto {
     font-size: 14px;
+  }
+
+  .destaque__marcadores {
+    flex-direction: column;
+    align-items: center;
   }
 
   .destaque__imagem {
@@ -362,16 +372,20 @@
     mix-blend-mode: normal;
   }
   .destaque__tecnologias {
+    top: auto;
+    bottom: 40px;
+    left: 16px;
     right: 16px;
-    width: calc(50% - 40px);
-    gap: 4px;
+    width: auto;
+    transform: none;
+    
   }
   .destaque__tecnologias-janela {
-    --tecnologias-visiveis: 2;
+    --tecnologias-visiveis: 3;
     --tecnologias-espaco: 6px;
   }
   .destaque__tecnologias-lista {
-    grid-auto-columns: calc((100% - 6px) / 2);
+    grid-auto-columns: calc((100% - 12px) / 3);
   }
   .destaque__tecnologia img {
     width: 30px;
