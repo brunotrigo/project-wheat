@@ -1,226 +1,226 @@
-const updateHeroFramePosition = (heroSection, heroVideoWrap) => {
-  const heroRect = heroSection.getBoundingClientRect();
-  const videoRect = heroVideoWrap.getBoundingClientRect();
-  const top = videoRect.top - heroRect.top;
-  const left = videoRect.left - heroRect.left;
-  const remainingHeight = Math.max(0, heroSection.clientHeight - top);
-  heroSection.style.setProperty("--hero-frame-top", `${top}px`);
-  heroSection.style.setProperty("--hero-frame-left", `${left}px`);
-  heroSection.style.setProperty(
-    "--hero-frame-height",
-    `${remainingHeight * 0.9}px`,
+const atualizarPosicaoMolduraDestaque = (secaoDestaque, envoltorioVideoDestaque) => {
+  const retanguloDestaque = secaoDestaque.getBoundingClientRect();
+  const retanguloVideo = envoltorioVideoDestaque.getBoundingClientRect();
+  const topo = retanguloVideo.top - retanguloDestaque.top;
+  const esquerda = retanguloVideo.left - retanguloDestaque.left;
+  const alturaRestante = Math.max(0, secaoDestaque.clientHeight - topo);
+  secaoDestaque.style.setProperty("--destaque-moldura-topo", `${topo}px`);
+  secaoDestaque.style.setProperty("--destaque-moldura-esquerda", `${esquerda}px`);
+  secaoDestaque.style.setProperty(
+    "--destaque-moldura-altura",
+    `${alturaRestante * 0.9}px`,
   );
 };
 
-const heroVideo = document.querySelector(".hero__video");
-if (heroVideo) {
-  heroVideo.playbackRate = 0.65;
-  const heroVideoWrap = heroVideo.closest(".hero__video-wrap");
-  const heroSection = heroVideo.closest(".hero");
-  const usesHoverControl = window.matchMedia("(hover: hover)").matches;
-  let isPointerOverVideo = !usesHoverControl;
-  let isHeroVideoVisible = false;
-  let timelineFrameId = 0;
-  let previousTimelineTimestamp = 0;
-  let timelineDirection = 0;
-  let desiredTimelineTime = 0;
-  let isSeekPending = false;
-  let lastSeekTime = 0;
-  let isMobilePlaying = false;
+const videoDestaque = document.querySelector(".destaque__video");
+if (videoDestaque) {
+  videoDestaque.playbackRate = 0.65;
+  const envoltorioVideoDestaque = videoDestaque.closest(".destaque__envoltorio-video");
+  const secaoDestaque = videoDestaque.closest(".destaque");
+  const usaControleAoSobreporPonteiro = window.matchMedia("(hover: hover)").matches;
+  let ponteiroSobreVideo = !usaControleAoSobreporPonteiro;
+  let videoDestaqueVisivel = false;
+  let idQuadroLinhaTempo = 0;
+  let marcaTemporalAnteriorLinhaTempo = 0;
+  let direcaoLinhaTempo = 0;
+  let tempoDesejadoLinhaTempo = 0;
+  let buscaPendente = false;
+  let marcaTemporalUltimaBusca = 0;
+  let estaReproduzindoEmTelaPequena = false;
 
-  heroVideo.addEventListener("seeking", () => {
-    isSeekPending = true;
+  videoDestaque.addEventListener("seeking", () => {
+    buscaPendente = true;
   });
-  heroVideo.addEventListener("seeked", () => {
-    isSeekPending = false;
+  videoDestaque.addEventListener("seeked", () => {
+    buscaPendente = false;
   });
 
-  if (heroVideoWrap && heroSection) {
-    updateHeroFramePosition(heroSection, heroVideoWrap);
+  if (envoltorioVideoDestaque && secaoDestaque) {
+    atualizarPosicaoMolduraDestaque(secaoDestaque, envoltorioVideoDestaque);
     window.addEventListener("resize", () =>
-      updateHeroFramePosition(heroSection, heroVideoWrap),
+      atualizarPosicaoMolduraDestaque(secaoDestaque, envoltorioVideoDestaque),
     );
     if ("ResizeObserver" in window) {
-      const heroFramePositionObserver = new ResizeObserver(
-        () => updateHeroFramePosition(heroSection, heroVideoWrap),
+      const observadorPosicaoMolduraDestaque = new ResizeObserver(
+        () => atualizarPosicaoMolduraDestaque(secaoDestaque, envoltorioVideoDestaque),
       );
-      heroFramePositionObserver.observe(heroVideoWrap);
-      const heroContent = heroSection.querySelector(".container");
-      if (heroContent) heroFramePositionObserver.observe(heroContent);
+      observadorPosicaoMolduraDestaque.observe(envoltorioVideoDestaque);
+      const conteudoDestaque = secaoDestaque.querySelector(".limite-conteudo");
+      if (conteudoDestaque) observadorPosicaoMolduraDestaque.observe(conteudoDestaque);
     }
   }
 
-  const stopTimeline = () => {
-    if (timelineFrameId) cancelAnimationFrame(timelineFrameId);
-    timelineFrameId = 0;
-    timelineDirection = 0;
+  const pararLinhaTempo = () => {
+    if (idQuadroLinhaTempo) cancelAnimationFrame(idQuadroLinhaTempo);
+    idQuadroLinhaTempo = 0;
+    direcaoLinhaTempo = 0;
   };
 
-  const getTimelineDirection = () => {
+  const obterDirecaoLinhaTempo = () => {
     if (
-      !isHeroVideoVisible ||
+      !videoDestaqueVisivel ||
       document.visibilityState !== "visible" ||
-      !Number.isFinite(heroVideo.duration)
+      !Number.isFinite(videoDestaque.duration)
     ) {
       return 0;
     }
-    return isPointerOverVideo ? 1 : -1;
+    return ponteiroSobreVideo ? 1 : -1;
   };
 
-  const updateTimeline = () => {
-    if (usesHoverControl) {
-      heroVideo.pause();
-      const direction = getTimelineDirection();
-      if (!direction) {
-        stopTimeline();
+  const atualizarLinhaTempo = () => {
+    if (usaControleAoSobreporPonteiro) {
+      videoDestaque.pause();
+      const direcao = obterDirecaoLinhaTempo();
+      if (!direcao) {
+        pararLinhaTempo();
         return;
       }
 
-      if (!timelineFrameId) {
-        desiredTimelineTime = heroVideo.currentTime;
+      if (!idQuadroLinhaTempo) {
+        tempoDesejadoLinhaTempo = videoDestaque.currentTime;
       }
-      const atStart = heroVideo.currentTime <= 0;
-      const atEnd = heroVideo.currentTime >= heroVideo.duration;
-      if ((direction > 0 && atEnd) || (direction < 0 && atStart)) {
-        stopTimeline();
-        heroVideo.currentTime = direction > 0 ? heroVideo.duration : 0;
+      const noInicio = videoDestaque.currentTime <= 0;
+      const noFim = videoDestaque.currentTime >= videoDestaque.duration;
+      if ((direcao > 0 && noFim) || (direcao < 0 && noInicio)) {
+        pararLinhaTempo();
+        videoDestaque.currentTime = direcao > 0 ? videoDestaque.duration : 0;
         return;
       }
 
-      timelineDirection = direction;
-      if (timelineFrameId) return;
-      previousTimelineTimestamp = performance.now();
-      const tick = (timestamp) => {
-        const desiredDirection = getTimelineDirection();
-        if (!desiredDirection) {
-          stopTimeline();
+      direcaoLinhaTempo = direcao;
+      if (idQuadroLinhaTempo) return;
+      marcaTemporalAnteriorLinhaTempo = performance.now();
+      const animarQuadro = (marcaTemporal) => {
+        const direcaoDesejada = obterDirecaoLinhaTempo();
+        if (!direcaoDesejada) {
+          pararLinhaTempo();
           return;
         }
 
-        if (desiredDirection !== timelineDirection) {
-          timelineDirection = desiredDirection;
-          previousTimelineTimestamp = timestamp;
+        if (direcaoDesejada !== direcaoLinhaTempo) {
+          direcaoLinhaTempo = direcaoDesejada;
+          marcaTemporalAnteriorLinhaTempo = marcaTemporal;
         }
 
-        const elapsedSeconds = Math.min(
-          (timestamp - previousTimelineTimestamp) / 1000,
+        const segundosDecorridos = Math.min(
+          (marcaTemporal - marcaTemporalAnteriorLinhaTempo) / 1000,
           0.1,
         );
-        previousTimelineTimestamp = timestamp;
-        const duration = heroVideo.duration;
-        desiredTimelineTime = Math.max(
+        marcaTemporalAnteriorLinhaTempo = marcaTemporal;
+        const duracao = videoDestaque.duration;
+        tempoDesejadoLinhaTempo = Math.max(
           0,
           Math.min(
-            duration,
-            desiredTimelineTime +
-              elapsedSeconds * heroVideo.playbackRate * timelineDirection,
+            duracao,
+            tempoDesejadoLinhaTempo +
+              segundosDecorridos * videoDestaque.playbackRate * direcaoLinhaTempo,
           ),
         );
 
-        const seekStep = heroVideo.playbackRate / 15;
-        const seekDelta = Math.abs(desiredTimelineTime - heroVideo.currentTime);
-        const seekTimeElapsed =
-          timestamp - lastSeekTime >= 1000 / 15;
+        const passoBusca = videoDestaque.playbackRate / 15;
+        const diferencaBusca = Math.abs(tempoDesejadoLinhaTempo - videoDestaque.currentTime);
+        const tempoDesdeBusca =
+          marcaTemporal - marcaTemporalUltimaBusca >= 1000 / 15;
         if (
-          !heroVideo.seeking &&
-          !isSeekPending &&
-          seekDelta >= seekStep &&
-          seekTimeElapsed
+          !videoDestaque.seeking &&
+          !buscaPendente &&
+          diferencaBusca >= passoBusca &&
+          tempoDesdeBusca
         ) {
-          lastSeekTime = timestamp;
-          isSeekPending = true;
-          heroVideo.currentTime = desiredTimelineTime;
+          marcaTemporalUltimaBusca = marcaTemporal;
+          buscaPendente = true;
+          videoDestaque.currentTime = tempoDesejadoLinhaTempo;
         }
 
         if (
-          (timelineDirection > 0 && desiredTimelineTime >= duration) ||
-          (timelineDirection < 0 && desiredTimelineTime <= 0)
+          (direcaoLinhaTempo > 0 && tempoDesejadoLinhaTempo >= duracao) ||
+          (direcaoLinhaTempo < 0 && tempoDesejadoLinhaTempo <= 0)
         ) {
-          heroVideo.currentTime =
-            timelineDirection > 0 ? duration : 0;
-          stopTimeline();
+          videoDestaque.currentTime =
+            direcaoLinhaTempo > 0 ? duracao : 0;
+          pararLinhaTempo();
           return;
         }
 
-        timelineFrameId = requestAnimationFrame(tick);
+        idQuadroLinhaTempo = requestAnimationFrame(animarQuadro);
       };
-      timelineFrameId = requestAnimationFrame(tick);
+      idQuadroLinhaTempo = requestAnimationFrame(animarQuadro);
       return;
     }
 
-    stopTimeline();
-    const canAutoPlay =
-      isHeroVideoVisible && document.visibilityState === "visible";
-    if (!canAutoPlay) {
-      isMobilePlaying = false;
-      heroVideo.pause();
+    pararLinhaTempo();
+    const podeReproduzirAutomaticamente =
+      videoDestaqueVisivel && document.visibilityState === "visible";
+    if (!podeReproduzirAutomaticamente) {
+      estaReproduzindoEmTelaPequena = false;
+      videoDestaque.pause();
       return;
     }
-    if (isMobilePlaying && !heroVideo.paused) return;
-    isMobilePlaying = true;
-    heroVideo.play().catch((error) => {
-      isMobilePlaying = false;
-      if (error?.name !== "AbortError") {
-        console.warn("Could not start Hero video playback.", error);
+    if (estaReproduzindoEmTelaPequena && !videoDestaque.paused) return;
+    estaReproduzindoEmTelaPequena = true;
+    videoDestaque.play().catch((erro) => {
+      estaReproduzindoEmTelaPequena = false;
+      if (erro?.name !== "AbortError") {
+        console.warn("Could not start Hero video playback.", erro);
       }
     });
   };
 
-  if (usesHoverControl && heroVideoWrap) {
-    heroSection.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
-      const bounds = heroVideoWrap.getBoundingClientRect();
-      isPointerOverVideo =
-        event.clientX >= bounds.left &&
-        event.clientX <= bounds.right &&
-        event.clientY >= bounds.top &&
-        event.clientY <= bounds.bottom;
-      heroVideoWrap.classList.toggle("is-hovered", isPointerOverVideo);
-      updateTimeline();
+  if (usaControleAoSobreporPonteiro && envoltorioVideoDestaque) {
+    secaoDestaque.addEventListener("pointermove", (evento) => {
+      if (evento.pointerType !== "mouse") return;
+      const limites = envoltorioVideoDestaque.getBoundingClientRect();
+      ponteiroSobreVideo =
+        evento.clientX >= limites.left &&
+        evento.clientX <= limites.right &&
+        evento.clientY >= limites.top &&
+        evento.clientY <= limites.bottom;
+      envoltorioVideoDestaque.classList.toggle("sob-ponteiro", ponteiroSobreVideo);
+      atualizarLinhaTempo();
     });
-    heroSection.addEventListener("pointerleave", () => {
-      isPointerOverVideo = false;
-      heroVideoWrap.classList.remove("is-hovered");
-      updateTimeline();
+    secaoDestaque.addEventListener("pointerleave", () => {
+      ponteiroSobreVideo = false;
+      envoltorioVideoDestaque.classList.remove("sob-ponteiro");
+      atualizarLinhaTempo();
     });
   }
 
-  heroVideo.addEventListener("loadedmetadata", () => {
-    if (usesHoverControl) {
-      heroVideo.pause();
-      if (heroVideo.currentTime !== 0) heroVideo.currentTime = 0;
-      updateTimeline();
+  videoDestaque.addEventListener("loadedmetadata", () => {
+    if (usaControleAoSobreporPonteiro) {
+      videoDestaque.pause();
+      if (videoDestaque.currentTime !== 0) videoDestaque.currentTime = 0;
+      atualizarLinhaTempo();
     }
   });
 
   if ("IntersectionObserver" in window) {
-    heroVideoWrap?.classList.add("is-animation-ready");
-    const enterRatio = 0.3;
-    const exitRatio = 0.1;
+    envoltorioVideoDestaque?.classList.add("animacao-pronta");
+    const proporcaoEntrada = 0.3;
+    const proporcaoSaida = 0.1;
 
-    heroVideo.pause();
-    heroVideo.currentTime = 0;
-    const heroVideoObserver = new IntersectionObserver(
-      ([entry]) => {
-        const isVisible = isHeroVideoVisible
-          ? entry.isIntersecting && entry.intersectionRatio > exitRatio
-          : entry.isIntersecting && entry.intersectionRatio >= enterRatio;
-        if (isVisible === isHeroVideoVisible) return;
+    videoDestaque.pause();
+    videoDestaque.currentTime = 0;
+    const observadorVideoDestaque = new IntersectionObserver(
+      ([entrada]) => {
+        const estaVisivel = videoDestaqueVisivel
+          ? entrada.isIntersecting && entrada.intersectionRatio > proporcaoSaida
+          : entrada.isIntersecting && entrada.intersectionRatio >= proporcaoEntrada;
+        if (estaVisivel === videoDestaqueVisivel) return;
 
-        isHeroVideoVisible = isVisible;
-        if (isVisible) heroVideoWrap?.classList.add("is-entered");
-        updateTimeline();
+        videoDestaqueVisivel = estaVisivel;
+        if (estaVisivel) envoltorioVideoDestaque?.classList.add("entrou");
+        atualizarLinhaTempo();
       },
-      { threshold: [0, exitRatio, enterRatio] },
+      { threshold: [0, proporcaoSaida, proporcaoEntrada] },
     );
-    heroVideoObserver.observe(heroVideo);
+    observadorVideoDestaque.observe(videoDestaque);
     document.addEventListener("visibilitychange", () => {
-      if (usesHoverControl) stopTimeline();
+      if (usaControleAoSobreporPonteiro) pararLinhaTempo();
       else if (document.visibilityState !== "visible") {
-        isMobilePlaying = false;
-        heroVideo.pause();
+        estaReproduzindoEmTelaPequena = false;
+        videoDestaque.pause();
       }
-      updateTimeline();
+      atualizarLinhaTempo();
     });
   }
 }

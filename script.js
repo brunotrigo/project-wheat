@@ -3,30 +3,41 @@ const projetosDeEstudo = {
     nome: "Calculadora",
     endereco: "https://github.com/brunotrigoa-agente01/calculadora-",
   },
-  game: {
+  jogo: {
     nome: "Game",
     endereco: "https://github.com/brunogeass200-ux/aula_game_front",
   },
 };
 
-const areasDeAprendizagem = [
+const niveisDeConhecimento = [
+  "Iniciante",
+  "Intermediário",
+  "Avançado",
+  "Especialista",
+];
+
+const areasDeConhecimento = [
   {
     titulo: "Frontend",
     icone: "▤",
     habilidades: [
       {
         nome: "HTML5 e CSS3",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 48,
+        proximoNivel: "Intermediário",
         resumo:
           "Estruturo interfaces com HTML e ajusto apresentação e responsividade com CSS, aplicando esses fundamentos nas páginas dos dois projetos.",
-        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.jogo],
       },
       {
         nome: "JavaScript e eventos",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 61,
+        proximoNivel: "Intermediário",
         resumo:
           "Uso JavaScript para conectar controles e atualizações de interface: eventos de entrada na calculadora e comandos por teclado ou toque no game.",
-        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.calculadora, projetosDeEstudo.jogo],
       },
     ],
   },
@@ -36,14 +47,18 @@ const areasDeAprendizagem = [
     habilidades: [
       {
         nome: "Node.js, CommonJS e módulos",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 53,
+        proximoNivel: "Intermediário",
         resumo:
           "Monto o servidor da calculadora em Node.js e separo responsabilidades em módulos CommonJS para cálculo, histórico, banco e rotas.",
         projetos: [projetosDeEstudo.calculadora],
       },
       {
         nome: "Servidor HTTP e rotas",
-        nivel: "Em desenvolvimento",
+        nivel: "Intermediário",
+        progresso: 22,
+        proximoNivel: "Avançado",
         resumo:
           "Crio rotas GET e POST, leio parâmetros e JSON, valido requisições e retorno respostas HTTP com status adequado.",
         projetos: [projetosDeEstudo.calculadora],
@@ -56,14 +71,18 @@ const areasDeAprendizagem = [
     habilidades: [
       {
         nome: "MySQL, SQL e modelagem",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 42,
+        proximoNivel: "Intermediário",
         resumo:
           "Estruturo tabelas de usuários e cálculos, relaciono registros e pratico consultas parametrizadas para inserir e recuperar dados.",
         projetos: [projetosDeEstudo.calculadora],
       },
       {
         nome: "Integração Node.js com MySQL",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 37,
+        proximoNivel: "Intermediário",
         resumo:
           "Conecto o servidor ao MySQL com mysql2/promise, usando pool e operações assíncronas para persistir e consultar cálculos.",
         projetos: [projetosDeEstudo.calculadora],
@@ -76,31 +95,39 @@ const areasDeAprendizagem = [
     habilidades: [
       {
         nome: "Canvas 2D e animação de sprites",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 52,
+        proximoNivel: "Intermediário",
         resumo:
           "Desenho cenário e personagem no Canvas 2D e alterno quadros de sprites para representar corrida, salto, queda e aterrissagem.",
-        projetos: [projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.jogo],
       },
       {
         nome: "Gravidade e movimentação",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 46,
+        proximoNivel: "Intermediário",
         resumo:
           "Aplico gravidade e velocidade para controlar saltos, queda e aterrissagem do personagem durante o loop do jogo.",
-        projetos: [projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.jogo],
       },
       {
         nome: "Colisões e hitboxes",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 58,
+        proximoNivel: "Intermediário",
         resumo:
           "Ajusto áreas de colisão de obstáculos e itens para detectar contatos com o personagem, considerando a parte visível dos sprites.",
-        projetos: [projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.jogo],
       },
       {
         nome: "Lógica, estados e pontuação",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 64,
+        proximoNivel: "Intermediário",
         resumo:
           "Organizo condições, repetições e funções no loop do jogo; controlo início, partida e fim, além da pontuação e do recorde local.",
-        projetos: [projetosDeEstudo.game],
+        projetos: [projetosDeEstudo.jogo],
       },
     ],
   },
@@ -110,21 +137,27 @@ const areasDeAprendizagem = [
     habilidades: [
       {
         nome: "Testes automatizados",
-        nivel: "Em desenvolvimento",
+        nivel: "Intermediário",
+        progresso: 24,
+        proximoNivel: "Avançado",
         resumo:
           "Pratico testes para a lógica, as rotas, a interface e o acesso ao banco, usando dependências simuladas quando necessário.",
         projetos: [projetosDeEstudo.calculadora],
       },
       {
         nome: "Validação e tratamento de erros",
-        nivel: "Em desenvolvimento",
+        nivel: "Iniciante",
+        progresso: 57,
+        proximoNivel: "Intermediário",
         resumo:
           "Valido entradas, formatos e limites, e trato erros de cálculo e persistência com respostas e avisos adequados.",
         projetos: [projetosDeEstudo.calculadora],
       },
       {
         nome: "Variáveis de ambiente",
-        nivel: "Praticando",
+        nivel: "Iniciante",
+        progresso: 41,
+        proximoNivel: "Intermediário",
         resumo:
           "Pratico a configuração do servidor e do MySQL com variáveis de ambiente e dotenv, mantendo credenciais fora do código.",
         projetos: [projetosDeEstudo.calculadora],
@@ -132,12 +165,12 @@ const areasDeAprendizagem = [
     ],
   },
 ];
-const botaoMenu = document.querySelector(".menu-toggle");
+const botaoMenu = document.querySelector(".botao-menu");
 const menu = document.querySelector("#menu");
 
 function definirMenu(aberto) {
   if (!menu || !botaoMenu) return;
-  menu.classList.toggle("is-open", aberto);
+  menu.classList.toggle("aberto", aberto);
   botaoMenu.setAttribute("aria-expanded", String(aberto));
   botaoMenu.textContent = aberto ? "Fechar" : "Menu";
 }
@@ -147,22 +180,22 @@ botaoMenu?.addEventListener("click", () =>
 );
 
 menu?.querySelectorAll("a")
-  .forEach((link) => link.addEventListener("click", () => definirMenu(false)));
-const seletor = document.querySelector("#learning-area");
-const resumo = document.querySelector(".learn__summary");
-const lista = document.querySelector(".learn__list");
-function criarElemento(tipoTag, nomeClasse, texto) {
-  const elemento = document.createElement(tipoTag);
-  if (nomeClasse) elemento.className = nomeClasse;
+  .forEach((ancora) => ancora.addEventListener("click", () => definirMenu(false)));
+const seletor = document.querySelector("#seletor-conhecimentos");
+const resumo = document.querySelector(".conhecimentos__resumo");
+const lista = document.querySelector(".conhecimentos__lista-cartoes");
+function criarElemento(nomeTag, classe, texto) {
+  const elemento = document.createElement(nomeTag);
+  if (classe) elemento.className = classe;
   if (texto) elemento.textContent = texto;
   return elemento;
 }
 
 
-function mostrarAprendizagem() {
-  const area = areasDeAprendizagem.find((item) => item.titulo === seletor?.value);
+function mostrarConhecimentos() {
+  const area = areasDeConhecimento.find((item) => item.titulo === seletor?.value);
   if (!area || !resumo || !lista) return;
-  const habilidades = criarElemento("ul", "learn__skills");
+  const habilidades = criarElemento("ul", "conhecimentos__lista-habilidades");
   habilidades.setAttribute("aria-label", `Habilidades de ${area.titulo}`);
   area.habilidades.forEach((habilidade) =>
     habilidades.append(criarElemento("li", "", habilidade.nome)),
@@ -171,101 +204,158 @@ function mostrarAprendizagem() {
   lista.setAttribute("aria-label", `Detalhes de ${area.titulo}`);
   lista.replaceChildren(
     ...area.habilidades.map((habilidade) => {
-      const card = criarElemento("article", "learn__card");
-      card.setAttribute("aria-label", habilidade.nome);
-      const cabecalho = criarElemento("div", "learn__card-head");
-      const nome = criarElemento("div", "learn__card-name");
-      const icone = criarElemento("span", "learn__icon", area.icone);
+      const cartao = criarElemento("article", "conhecimentos__cartao");
+      cartao.setAttribute("aria-label", habilidade.nome);
+      const cabecalho = criarElemento("div", "conhecimentos__cartao-cabecalho");
+      const nome = criarElemento("div", "conhecimentos__cartao-nome");
+      const icone = criarElemento("span", "conhecimentos__icone", area.icone);
       icone.setAttribute("aria-hidden", "true");
-      nome.append(icone, criarElemento("h3", "learn__title", habilidade.nome));
-      cabecalho.append(
-        nome,
-        criarElemento("span", "learn__status", habilidade.nivel),
-      );
-      const detalhes = criarElemento("dl", "learn__detail");
+      nome.append(icone, criarElemento("h3", "conhecimentos__titulo", habilidade.nome));
+
+      const status = criarElemento("div", "conhecimentos__grupo-status");
+      const indiceNivel = niveisDeConhecimento.indexOf(habilidade.nivel);
+      const proximoNivelEsperado = niveisDeConhecimento[indiceNivel + 1];
+      const nivelValido =
+        indiceNivel >= 0 &&
+        typeof habilidade.proximoNivel === "string" &&
+        habilidade.proximoNivel === proximoNivelEsperado;
+      const progressoValido =
+        typeof habilidade.progresso === "number" &&
+        Number.isFinite(habilidade.progresso) &&
+        habilidade.progresso >= 0 &&
+        habilidade.progresso <= 100;
+
+      if (nivelValido) {
+        const niveis = criarElemento("div", "conhecimentos__niveis-status");
+        niveis.append(
+          criarElemento("span", "conhecimentos__nivel", habilidade.nivel),
+          criarElemento("span", "conhecimentos__separador-nivel", "→"),
+          criarElemento(
+            "span",
+            "conhecimentos__proximo-nivel",
+            `Próximo: ${habilidade.proximoNivel}`,
+          ),
+        );
+        status.append(niveis);
+      }
+
+      if (nivelValido && progressoValido) {
+        const progresso = Math.min(100, Math.max(0, habilidade.progresso));
+        const resumoProgresso = criarElemento(
+          "div",
+          "conhecimentos__resumo-progresso",
+        );
+        resumoProgresso.append(
+          criarElemento("span", "conhecimentos__rotulo-progresso", "Progresso"),
+          criarElemento(
+            "span",
+            "conhecimentos__percentual",
+            `${progresso}%`,
+          ),
+        );
+        status.append(resumoProgresso);
+
+        const barra = criarElemento("span", "conhecimentos__barra-progresso");
+        barra.setAttribute("role", "progressbar");
+        barra.setAttribute("aria-label", `Progresso em ${habilidade.nome}`);
+        barra.setAttribute("aria-valuemin", "0");
+        barra.setAttribute("aria-valuemax", "100");
+        barra.setAttribute("aria-valuenow", String(progresso));
+        barra.setAttribute(
+          "aria-valuetext",
+          `${progresso}% entre ${habilidade.nivel} e ${habilidade.proximoNivel}`,
+        );
+        const preenchimento = criarElemento("span", "conhecimentos__preenchimento-progresso");
+        preenchimento.style.width = `${progresso}%`;
+        barra.append(preenchimento);
+        status.append(barra);
+      }
+      cabecalho.append(nome, status);
+
+      const detalhes = criarElemento("dl", "conhecimentos__detalhes");
       const pratica = criarElemento("div", "");
       const exemplos = criarElemento("dd", "");
       habilidade.projetos.forEach((projeto, indice) => {
         if (indice > 0) exemplos.append(document.createTextNode(" · "));
-        const link = criarElemento(
+        const ancora = criarElemento(
           "a",
-          "learn__project",
+          "conhecimentos__projeto",
           projeto.nome + " ↗",
         );
-        link.href = projeto.endereco;
-        exemplos.append(link);
+        ancora.href = projeto.endereco;
+        exemplos.append(ancora);
       });
       pratica.append(criarElemento("dt", "", "Na prática"), exemplos);
       detalhes.append(pratica);
-      card.append(cabecalho, criarElemento("p", "card__text", habilidade.resumo), detalhes);
-      return card;
+      cartao.append(cabecalho, criarElemento("p", "cartao__texto", habilidade.resumo), detalhes);
+      return cartao;
     }),
   );
 }
-seletor?.addEventListener("change", mostrarAprendizagem);
-mostrarAprendizagem();
+seletor?.addEventListener("change", mostrarConhecimentos);
+mostrarConhecimentos();
 
-const revealTargets = document.querySelectorAll("[data-reveal]");
-const typewriterTargets = document.querySelectorAll("[data-typewriter]");
-const prefersReducedMotion = window.matchMedia(
+const alvosRevelacao = document.querySelectorAll("[data-revelar]");
+const alvosDigitacao = document.querySelectorAll("[data-digitacao]");
+const prefereMovimentoReduzido = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
-const finishTypewriter = (event) => {
-  if (event.animationName !== "wheat-typewriter") return;
-  const target = event.currentTarget;
-  target.classList.add("is-typed");
-  target.removeEventListener("animationend", finishTypewriter);
-  target.removeEventListener("animationcancel", finishTypewriter);
+const finalizarDigitacao = (evento) => {
+  if (evento.animationName !== "digitacao-trigo") return;
+  const alvo = evento.currentTarget;
+  alvo.classList.add("digitado");
+  alvo.removeEventListener("animationend", finalizarDigitacao);
+  alvo.removeEventListener("animationcancel", finalizarDigitacao);
 };
-typewriterTargets.forEach((target) => {
-  target.addEventListener("animationend", finishTypewriter);
-  target.addEventListener("animationcancel", finishTypewriter);
+alvosDigitacao.forEach((alvo) => {
+  alvo.addEventListener("animationend", finalizarDigitacao);
+  alvo.addEventListener("animationcancel", finalizarDigitacao);
 });
 
 if (
-  revealTargets.length &&
+  alvosRevelacao.length &&
   "IntersectionObserver" in window &&
-  !prefersReducedMotion.matches
+  !prefereMovimentoReduzido.matches
 ) {
-  document.querySelectorAll("[data-stagger]").forEach((group) => {
-    Array.from(group.children).forEach((item, index) => {
-      if (item.hasAttribute("data-reveal")) {
+  document.querySelectorAll("[data-escalonar]").forEach((grupo) => {
+    Array.from(grupo.children).forEach((item, indice) => {
+      if (item.hasAttribute("data-revelar")) {
         item.style.setProperty(
-          "--reveal-delay",
-          `${Math.min(index * 90, 270)}ms`,
+          "--atraso-revelacao",
+          `${Math.min(indice * 90, 270)}ms`,
         );
       }
     });
   });
 
-  const resetTimers = new WeakMap();
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const target = entry.target;
-        const pendingReset = resetTimers.get(target);
-        if (pendingReset !== undefined) {
-          window.clearTimeout(pendingReset);
-          resetTimers.delete(target);
+  const temporizadoresRedefinicao = new WeakMap();
+  const observadorRevelacao = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        const alvo = entrada.target;
+        const redefinicaoPendente = temporizadoresRedefinicao.get(alvo);
+        if (redefinicaoPendente !== undefined) {
+          window.clearTimeout(redefinicaoPendente);
+          temporizadoresRedefinicao.delete(alvo);
         }
 
-        if (entry.isIntersecting) {
-          target.classList.add("is-visible");
+        if (entrada.isIntersecting) {
+          alvo.classList.add("visivel");
           return;
         }
 
-        if (!target.classList.contains("is-visible")) return;
-        resetTimers.set(
-          target,
+        if (!alvo.classList.contains("visivel")) return;
+        temporizadoresRedefinicao.set(
+          alvo,
           window.setTimeout(() => {
-            target.classList.remove("is-visible");
-            resetTimers.delete(target);
+            alvo.classList.remove("visivel");
+            temporizadoresRedefinicao.delete(alvo);
           }, 120),
         );
       });
     },
     { threshold: 0 },
   );
-  revealTargets.forEach((target) => revealObserver.observe(target));
-  document.documentElement.classList.add("motion-ready");
+  alvosRevelacao.forEach((alvo) => observadorRevelacao.observe(alvo));
+  document.documentElement.classList.add("movimento-pronto");
 }

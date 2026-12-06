@@ -22,21 +22,21 @@
   </head>
   <body>
     <div class="bt">
-      <header class="header">
-        <div class="container header__inner">
+      <header class="cabecalho">
+        <div class="limite-conteudo cabecalho__conteudo">
           <a
             href="#inicio"
-            class="logo"
+            class="logotipo"
             aria-label="Project Wheat — início"
           >
-            <span class="logo__icon" aria-hidden="true">
+            <span class="logotipo__icone" aria-hidden="true">
               <svg
                 width="30"
                 height="30"
                 viewBox="0 0 32 32"
                 fill="none"
                 aria-hidden="true"
-                class="wheat-mark"
+                class="marca-trigo"
               >
                 <path
                   d="M16 28V12"
@@ -99,68 +99,68 @@
             </span>
 
             <span>
-              <span class="logo__name">Project <span>Wheat</span></span>
-              <span class="logo__tag">Cultivando soluções em tecnologia</span>
+              <span class="logotipo__nome">Project <span>Wheat</span></span>
+              <span class="logotipo__assinatura">Cultivando soluções em tecnologia</span>
             </span>
           </a>
 
           <button
-            class="menu-toggle"
+            class="botao-menu"
             aria-expanded="false"
             aria-controls="menu"
           >
             Menu
           </button>
-          <nav id="menu" class="nav" aria-label="Principal">
-            <ul class="nav__list">
+          <nav id="menu" class="navegacao" aria-label="Principal">
+            <ul class="navegacao__lista">
               <li>
                 <a href="#origem">
-                  <span class="nav__num">01</span>
+                  <span class="navegacao__numero">01</span>
                   Origem
                 </a>
               </li>
               <li>
                 <a href="#sobre">
-                  <span class="nav__num">02</span>
+                  <span class="navegacao__numero">02</span>
                   Sobre
                 </a>
               </li>
               <li>
                 <a href="#aprendendo">
-                  <span class="nav__num">03</span>
+                  <span class="navegacao__numero">03</span>
                   Conhecimentos
                 </a>
               </li>
               <li>
                 <a href="#projetos">
-                  <span class="nav__num">04</span>
+                  <span class="navegacao__numero">04</span>
                   Projetos
                 </a>
               </li>
               <li>
                 <a href="#evolucao">
-                  <span class="nav__num">05</span>
+                  <span class="navegacao__numero">05</span>
                   Evolução
                 </a>
               </li>
               <li>
                 <a href="#laboratorio">
-                  <span class="nav__num">06</span>
+                  <span class="navegacao__numero">06</span>
                   Laboratório
                 </a>
               </li>
             </ul>
-            <a href="#contato" class="btn btn--primary btn--sm">
+            <a href="#contato" class="botao botao--principal botao--pequeno">
               Fale comigo ↗
             </a>
           </nav>
         </div>
       </header>
       <main>
-        <section id="inicio" class="hero">
-          <div class="hero__video-wrap">
+        <section id="inicio" class="destaque">
+          <div class="destaque__envoltorio-video">
             <video
-              class="hero__video"
+              class="destaque__video"
               muted
               playsinline
               preload="metadata"
@@ -170,27 +170,27 @@
             </video>
           </div>
           <span
-            class="hero__frame-line hero__frame-line--horizontal hero__frame-line--hero-width"
+            class="destaque__linha-moldura destaque__linha-moldura--horizontal destaque__linha-moldura--largura"
             aria-hidden="true"
           ></span>
           <span
-            class="hero__frame-line hero__frame-line--vertical hero__frame-line--hero-height"
+            class="destaque__linha-moldura destaque__linha-moldura--vertical destaque__linha-moldura--altura"
             aria-hidden="true"
           ></span>
-          <span class="hero__frame-glint" aria-hidden="true"></span>
-          <div class="container">
-            <div class="hero__content">
-              <p class="eyebrow">Portfólio · Em crescimento</p>
-              <h1 class="hero__title">Bruno <span>Trigo.</span></h1>
-              <p class="hero__text">
+          <span class="destaque__brilho-moldura" aria-hidden="true"></span>
+          <div class="limite-conteudo">
+            <div class="destaque__conteudo">
+              <p class="rotulo">Portfólio · Em crescimento</p>
+              <h1 class="destaque__titulo">Bruno <span>Trigo.</span></h1>
+              <p class="destaque__texto">
                 Todo trigo começa como semente. Estou aprendendo a desenvolver
                 sistemas, e cada projeto aqui é uma etapa desse crescimento.
               </p>
-              <div class="hero__actions">
-                <a href="#projetos" class="btn btn--primary">Ver projetos ↗</a>
-                <a href="#sobre" class="btn btn--outline">Sobre mim</a>
+              <div class="destaque__acoes">
+                <a href="#projetos" class="botao botao--principal">Ver projetos ↗</a>
+                <a href="#sobre" class="botao botao--contorno">Sobre mim</a>
               </div>
-              <ul class="hero__tags" aria-label="Focos de estudo">
+              <ul class="destaque__marcadores" aria-label="Focos de estudo">
                 <li>Tecnologia</li>
                 <li>Automação</li>
                 <li>Inteligência artificial</li>
@@ -198,26 +198,26 @@
             </div>
           </div>
         </section>
-        <section class="statement">
-          <div class="container">
-            <p class="eyebrow" data-reveal="up">
-              <span data-typewriter>Tecnologia com propósito</span>
+        <section class="frase-destaque">
+          <div class="limite-conteudo">
+            <p class="rotulo" data-revelar="cima">
+              <span data-digitacao>Tecnologia com propósito</span>
             </p>
-            <h2 class="statement__title" data-reveal="up">
+            <h2 class="frase-destaque__titulo" data-revelar="cima">
               Tecnologia que transforma <em>potencial em resultado.</em>
             </h2>
           </div>
         </section>
-        <section id="origem" class="section">
-          <div class="container why">
-            <div class="why__badge" data-reveal="image">
+        <section id="origem" class="secao">
+          <div class="limite-conteudo origem">
+            <div class="origem__selo" data-revelar="imagem">
               <svg
                 width="72"
                 height="72"
                 viewBox="0 0 32 32"
                 fill="none"
                 aria-hidden="true"
-                class="wheat-mark"
+                class="marca-trigo"
               >
                 <path
                   d="M16 28V12"
@@ -278,24 +278,24 @@
                 ></rect>
               </svg>
 
-              <span class="why__badge-caption">
+              <span class="origem__legenda">
                 Semente → Crescimento → Colheita
               </span>
             </div>
-            <div data-reveal="right">
-              <p class="eyebrow">01 — Origem do nome</p>
-              <h2 class="section__title">Por que <em>Trigo</em>?</h2>
-              <p class="section__lead">
+            <div data-revelar="direita">
+              <p class="rotulo">01 — Origem do nome</p>
+              <h2 class="secao__titulo">Por que <em>Trigo</em>?</h2>
+              <p class="secao__introducao">
                 O trigo cresce presente em algumas das maiores transformações da
                 humanidade: da agricultura à automação, sempre alimentando o que
                 vem a seguir.
               </p>
-              <p class="section__lead">
+              <p class="secao__introducao">
                 Vejo meu caminho da mesma forma: cada estudo é uma semente, cada
                 projeto é uma colheita. Grandes resultados nascem de grandes
                 processos.
               </p>
-              <ul class="chips">
+              <ul class="marcadores">
                 <li>Curiosidade</li>
                 <li>Constância</li>
                 <li>Evolução</li>
@@ -303,19 +303,19 @@
             </div>
           </div>
         </section>
-        <section id="sobre" class="section section--alt">
-          <div class="container about">
-            <div class="avatar" data-reveal="image" alt="Sua imagem">
+        <section id="sobre" class="secao secao--alternativa">
+          <div class="limite-conteudo sobre">
+            <div class="retrato" data-revelar="imagem" alt="Sua imagem">
               <img src="assets/img/autor.jpg" alt="Sua imagem">
             </div>
             
-            <div data-reveal="right">
-              <p class="eyebrow">02 — Sobre mim</p>
-              <h2 class="section__title">
+            <div data-revelar="direita">
+              <p class="rotulo">02 — Sobre mim</p>
+              <h2 class="secao__titulo">
                 Curiosidade como <em>ponto de partida.</em>
               </h2>
-              <span class="placeholder">Texto provisório</span>
-              <p class="section__lead">
+              <span class="aviso-provisorio">Texto provisório</span>
+              <p class="secao__introducao">
                 <b>Sou Bruno da Silva Trigo</b>, sou estudante de Análise e Desenvolvimento de Sistemas e estou construindo minha trajetória na programação por meio de projetos práticos e aprendizado contínuo.
                 Tenho interesse em <b>desenvolvimento de software</b>, principalmente na <b>criação de aplicações web</b> e sistemas que resolvam problemas reais. Gosto de entender como cada parte de um projeto funciona, 
                 desde a lógica por trás do código até sua estrutura e organização.
@@ -326,23 +326,23 @@
             </div>
           </div>
         </section>
-        <section id="aprendendo" class="section">
-          <div class="container">
-            <div class="section__head" data-reveal="up">
-              <p class="eyebrow">03 — Conhecimentos</p>
-              <h2 class="section__title">O que estou <em>aprendendo</em></h2>
-              <p class="section__lead">
+        <section id="aprendendo" class="secao">
+          <div class="limite-conteudo">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo">03 — Conhecimentos</p>
+              <h2 class="secao__titulo">O que estou <em>aprendendo</em></h2>
+              <p class="secao__introducao">
                 O que estou aprendendo na prática, onde aplico cada conhecimento
                 e em que etapa estou.
               </p>
             </div>
-            <div class="learn">
+            <div class="conhecimentos">
               <aside
-                class="learn__root"
+                class="conhecimentos__seletor"
                 aria-label="Habilidades da área escolhida"
-                data-reveal="left"
+                data-revelar="esquerda"
               >
-                <div class="learn__root-heading">
+                <div class="conhecimentos__seletor-cabecalho"> <!-- icone do broto imagem-->
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="32"
@@ -361,77 +361,67 @@
                     ></path>
                     <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path>
                     <path d="M5 21h14"></path>
-                  </svg>
+                  </svg> <!-- incone do broto iamagem-->
 
-                  <span class="learn__root-sub">Base em formação</span>
+                  <span class="conhecimentos__seletor-apoio">Base em formação</span>
                 </div>
-                <label class="learn__label" for="learning-area">
+                <label class="conhecimentos__rotulo" for="seletor-conhecimentos">
                   Área de estudo
                 </label>
 
-                <select id="learning-area" class="learn__select">
+                <select id="seletor-conhecimentos" class="conhecimentos__area"> <!-- seletor de opções conteudo -->
                   <option value="Frontend" selected="">Frontend</option>
                   <option value="Backend">Backend</option>
                   <option value="Banco de dados">Banco de dados</option>
-                  <option value="Desenvolvimento de jogos">
-                    Desenvolvimento de jogos
-                  </option>
-                  <option value="Qualidade e organização">
-                    Qualidade e organização
-                  </option>
+                  <option value="Desenvolvimento de jogos">Desenvolvimento de jogos</option>
+                  <option value="Qualidade e organização">Qualidade e organização</option>
                 </select>
-                <div
-                  aria-live="polite"
-                  aria-atomic="true"
-                  class="learn__summary"
-                >
+
+                <div aria-live="polite" aria-atomic="true" class="conhecimentos__resumo">
+
                   <h3>Frontend</h3>
-                  <ul
-                    class="learn__skills"
-                    aria-label="Habilidades de Frontend"
-                  >
+                  <ul class="conhecimentos__lista-habilidades" aria-label="Habilidades de Frontend">
                     <li>HTML5 e CSS3</li>
                     <li>JavaScript e eventos</li>
                   </ul>
+
                 </div>
-                <span class="learn__root-sub learn__root-footer"
-                  >Fundamentos → Prática</span
-                >
+
+                <span class="conhecimentos__seletor-apoio conhecimentos__seletor-rodape"> Fundamentos → Prática </span>
               </aside>
-              <div
-                class="learn__list"
-                role="region"
-                aria-label="Detalhes de Frontend"
-                aria-live="polite"
-                data-reveal="right"
-              >
+
+              <div class="conhecimentos__lista-cartoes" role="region" aria-label="Detalhes de Frontend" aria-live="polite"  data-revelar="direita">
                 <noscript>
-                  <article class="learn__card" aria-label="HTML5 e CSS3">
-                    <div class="learn__card-head">
-                      <div class="learn__card-name">
-                        <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">HTML5 e CSS3</h3>
+                  <article class="conhecimentos__cartao" aria-label="HTML5 e CSS3">
+                    <div class="conhecimentos__cartao-cabecalho">
+                      <div class="conhecimentos__cartao-nome">
+                        <span class="conhecimentos__icone" aria-hidden="true">▤</span>
+                        <h3 class="conhecimentos__titulo">HTML5 e CSS3</h3>
                       </div>
-                      <span class="learn__status">Em desenvolvimento</span>
+
+                      <div class="conhecimentos__grupo-status">
+                        <span class="conhecimentos__nivel">Em desenvolvimento</span>
+                      </div>
+
                     </div>
-                    <p class="card__text">
+                    <p class="cartao__texto">
                       Estruturo interfaces com HTML e ajusto apresentação e
                       responsividade com CSS, aplicando esses fundamentos nas
                       páginas dos dois projetos.
                     </p>
-                    <dl class="learn__detail">
+                    <dl class="conhecimentos__detalhes">
                       <div>
                         <dt>Na prática</dt>
                         <dd>
                           <a
-                            class="learn__project"
+                            class="conhecimentos__projeto"
                             href="https://github.com/brunotrigoa-agente01/calculadora-"
                           >
                             Calculadora ↗
                           </a>
                           ·
                           <a
-                            class="learn__project"
+                            class="conhecimentos__projeto"
                             href="https://github.com/brunogeass200-ux/aula_game_front"
                           >
                             Game ↗
@@ -440,32 +430,36 @@
                       </div>
                     </dl>
                   </article>
-                  <article class="learn__card" aria-label="JavaScript e eventos">
-                    <div class="learn__card-head">
-                      <div class="learn__card-name">
-                        <span class="learn__icon" aria-hidden="true">▤</span>
-                        <h3 class="learn__title">JavaScript e eventos</h3>
+                  <article class="conhecimentos__cartao" aria-label="JavaScript e eventos">
+                    <div class="conhecimentos__cartao-cabecalho">
+                      <div class="conhecimentos__cartao-nome">
+                        <span class="conhecimentos__icone" aria-hidden="true">▤</span>
+                        <h3 class="conhecimentos__titulo">JavaScript e eventos</h3>
                       </div>
-                      <span class="learn__status">Em desenvolvimento</span>
+
+                      <div class="conhecimentos__grupo-status">
+                        <span class="conhecimentos__nivel">Em desenvolvimento</span>
+                      </div>
+
                     </div>
-                    <p class="card__text">
+                    <p class="cartao__texto">
                       Uso JavaScript para conectar controles e atualizações de
                       interface: eventos de entrada na calculadora e comandos
                       por teclado ou toque no game.
                     </p>
-                    <dl class="learn__detail">
+                    <dl class="conhecimentos__detalhes">
                       <div>
                         <dt>Na prática</dt>
                         <dd>
                           <a
-                            class="learn__project"
+                            class="conhecimentos__projeto"
                             href="https://github.com/brunotrigoa-agente01/calculadora-"
                           >
                             Calculadora ↗
                           </a>
                           ·
                           <a
-                            class="learn__project"
+                            class="conhecimentos__projeto"
                             href="https://github.com/brunogeass200-ux/aula_game_front"
                           >
                             Game ↗
@@ -479,60 +473,60 @@
             </div>
           </div>
         </section>
-        <section id="projetos" class="section section--alt">
-          <div class="container">
-            <div class="section__head" data-reveal="up">
-              <p class="eyebrow">04 — Portfólio</p>
-              <h2 class="section__title">Da teoria <em>à prática.</em></h2>
-              <p class="section__lead">
+        <section id="projetos" class="secao secao--alternativa">
+          <div class="limite-conteudo">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo">04 — Portfólio</p>
+              <h2 class="secao__titulo">Da teoria <em>à prática.</em></h2>
+              <p class="secao__introducao">
                 Os projetos serão adicionados aqui conforme forem concluídos.
               </p>
             </div>
-            <div class="grid grid--3" data-stagger>
-              <article class="card" data-reveal="up">
-                <span class="placeholder">Projeto provisório</span>
-                <h3 class="card__title">Nome do projeto 1</h3>
-                <p class="card__text">
+            <div class="grade grade--3" data-escalonar>
+              <article class="cartao" data-revelar="cima">
+                <span class="aviso-provisorio">Projeto provisório</span>
+                <h3 class="cartao__titulo">Nome do projeto 1</h3>
+                <p class="cartao__texto">
                   Descreva aqui o objetivo do projeto e o que você aprendeu ao
                   construí-lo.
                 </p>
-                <ul class="tags">
+                <ul class="etiquetas">
                   <li>Tecnologia</li>
                   <li>Tecnologia</li>
                 </ul>
-                <div class="card__links">
+                <div class="cartao__acoes">
                   <span>Link do código (adicionar)</span
                   ><span>Ver online (adicionar)</span>
                 </div>
               </article>
-              <article class="card" data-reveal="up">
-                <span class="placeholder">Projeto provisório</span>
-                <h3 class="card__title">Nome do projeto 2</h3>
-                <p class="card__text">
+              <article class="cartao" data-revelar="cima">
+                <span class="aviso-provisorio">Projeto provisório</span>
+                <h3 class="cartao__titulo">Nome do projeto 2</h3>
+                <p class="cartao__texto">
                   Descreva aqui o objetivo do projeto e o que você aprendeu ao
                   construí-lo.
                 </p>
-                <ul class="tags">
+                <ul class="etiquetas">
                   <li>Tecnologia</li>
                   <li>Tecnologia</li>
                 </ul>
-                <div class="card__links">
+                <div class="cartao__acoes">
                   <span>Link do código (adicionar)</span
                   ><span>Ver online (adicionar)</span>
                 </div>
               </article>
-              <article class="card" data-reveal="up">
-                <span class="placeholder">Projeto provisório</span>
-                <h3 class="card__title">Nome do projeto 3</h3>
-                <p class="card__text">
+              <article class="cartao" data-revelar="cima">
+                <span class="aviso-provisorio">Projeto provisório</span>
+                <h3 class="cartao__titulo">Nome do projeto 3</h3>
+                <p class="cartao__texto">
                   Descreva aqui o objetivo do projeto e o que você aprendeu ao
                   construí-lo.
                 </p>
-                <ul class="tags">
+                <ul class="etiquetas">
                   <li>Tecnologia</li>
                   <li>Tecnologia</li>
                 </ul>
-                <div class="card__links">
+                <div class="cartao__acoes">
                   <span>Link do código (adicionar)</span>
                   <span>Ver online (adicionar)</span>
                 </div>
@@ -540,102 +534,102 @@
             </div>
           </div>
         </section>
-        <section id="evolucao" class="section">
-          <div class="container">
-            <div class="section__head" data-reveal="up">
-              <p class="eyebrow">05 — Linha do tempo</p>
-              <h2 class="section__title">Uma evolução <em>por vez.</em></h2>
+        <section id="evolucao" class="secao">
+          <div class="limite-conteudo">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo">05 — Linha do tempo</p>
+              <h2 class="secao__titulo">Uma evolução <em>por vez.</em></h2>
             </div>
-            <ol class="timeline" data-stagger>
-              <li data-reveal="up">
+            <ol class="linha-do-tempo" data-escalonar>
+              <li data-revelar="cima">
                 <time>2024</time>
-                <h3 class="card__title">Primeiros estudos</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">Primeiros estudos</h3>
+                <p class="cartao__texto">
                   Lógica de programação e fundamentos da web.
                 </p>
               </li>
-              <li data-reveal="up">
+              <li data-revelar="cima">
                 <time>2025</time>
-                <h3 class="card__title">Primeiros projetos</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">Primeiros projetos</h3>
+                <p class="cartao__texto">
                   Páginas e pequenos sistemas colocando a teoria em prática.
                 </p>
               </li>
-              <li data-reveal="up">
+              <li data-revelar="cima">
                 <time>2026</time>
-                <h3 class="card__title">Portfólio profissional</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">Portfólio profissional</h3>
+                <p class="cartao__texto">
                   Projetos com identidade, foco em qualidade e evolução
                   contínua.
                 </p>
               </li>
-              <li data-reveal="up">
+              <li data-revelar="cima">
                 <time>Próximo</time>
-                <h3 class="card__title">O que vem aí</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">O que vem aí</h3>
+                <p class="cartao__texto">
                   Novas tecnologias, novos desafios e a próxima colheita.
                 </p>
               </li>
             </ol>
           </div>
         </section>
-        <section id="laboratorio" class="section section--alt">
-          <div class="container">
-            <div class="section__head" data-reveal="up">
-              <p class="eyebrow">06 — Laboratório</p>
-              <h2 class="section__title">Campo de <em>Testes</em></h2>
-              <p class="section__lead">
+        <section id="laboratorio" class="secao secao--alternativa">
+          <div class="limite-conteudo">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo">06 — Laboratório</p>
+              <h2 class="secao__titulo">Campo de <em>Testes</em></h2>
+              <p class="secao__introducao">
                 Pequenos experimentos e estudos práticos.
               </p>
             </div>
-            <div class="grid grid--2" data-stagger>
-              <article class="card" data-reveal="up">
-                <div class="code">const experimento1 = {
+            <div class="grade grade--2" data-escalonar>
+              <article class="cartao" data-revelar="cima">
+                <div class="codigo">const experimento1 = {
   status: "em breve",
 };</div>
-                <h3 class="card__title">Experimento 1</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">Experimento 1</h3>
+                <p class="cartao__texto">
                   Espaço reservado para um estudo ou teste rápido.
                 </p>
               </article>
-              <article class="card" data-reveal="up">
-                <div class="code">const experimento2 = {
+              <article class="cartao" data-revelar="cima">
+                <div class="codigo">const experimento2 = {
   status: "em breve",
 };</div>
-                <h3 class="card__title">Experimento 2</h3>
-                <p class="card__text">
+                <h3 class="cartao__titulo">Experimento 2</h3>
+                <p class="cartao__texto">
                   Espaço reservado para um estudo ou teste rápido.
                 </p>
               </article>
             </div>
           </div>
         </section>
-        <section id="contato" class="section">
-          <div class="container contact">
-            <div class="section__head" data-reveal="up">
-              <p class="eyebrow" style="justify-content: center">
+        <section id="contato" class="secao">
+          <div class="limite-conteudo contato">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo" style="justify-content: center">
                 07 — Contato
               </p>
-              <h2 class="section__title">
+              <h2 class="secao__titulo">
                 Vamos construir <em>o próximo passo.</em>
               </h2>
-              <p class="section__lead">
+              <p class="secao__introducao">
                 Preencha os links abaixo com seus contatos reais.
               </p>
             </div>
-            <ul class="contact__list" data-stagger>
-              <li data-reveal="up">
-                <a class="btn btn--primary" href="mailto:seuemail@exemplo.com">
+            <ul class="contato__lista" data-escalonar>
+              <li data-revelar="cima">
+                <a class="botao botao--principal" href="mailto:seuemail@exemplo.com">
                   E-mail
                 </a>
               </li>
-              <li data-reveal="up">
-                <a class="btn btn--outline" href="#contato">
+              <li data-revelar="cima">
+                <a class="botao botao--contorno" href="#contato">
                   GitHub (adicionar)
                 </a>
               </li>
-              <li data-reveal="up">
-                <a class="btn btn--outline" href="#contato">
+              <li data-revelar="cima">
+                <a class="botao botao--contorno" href="#contato">
                   LinkedIn (adicionar)
                 </a>
               </li>
@@ -643,16 +637,16 @@
           </div>
         </section>
       </main>
-      <footer class="footer">
-        <div class="container footer__inner">
-          <span class="footer__brand">
+      <footer class="rodape">
+        <div class="limite-conteudo rodape__conteudo">
+          <span class="rodape__marca">
             <svg
               width="22"
               height="22"
               viewBox="0 0 32 32"
               fill="none"
               aria-hidden="true"
-              class="wheat-mark"
+              class="marca-trigo"
             >
               <path
                 d="M16 28V12"
@@ -717,7 +711,7 @@
 
           <span>© 2026 Bruno Trigo</span>
 
-          <span class="footer__motto">TRIGO → EVOLUÇÃO → TECNOLOGIA</span>
+          <span class="rodape__lema">TRIGO → EVOLUÇÃO → TECNOLOGIA</span>
         </div>
       </footer>
     </div>
