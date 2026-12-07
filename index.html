@@ -163,7 +163,7 @@
           >
             <img
               class="destaque__imagem"
-              src="assets/Trigo Dourado em Ascensão Digital.png"
+              src="assets/imagens/hero/Trigo Dourado em Ascensão Digital.png"
               alt=""
               width="1792"
               height="1008"
@@ -175,7 +175,7 @@
           >
             <img
               class="destaque__imagem"
-              src="assets/Trigo Dourado em Ascensão Digital.png"
+              src="assets/imagens/hero/Trigo Dourado em Ascensão Digital.png"
               alt=""
               width="1792"
               height="1008"
@@ -227,19 +227,19 @@
             >
               <ul class="destaque__tecnologias-lista">
                 <li class="destaque__tecnologia">
-                  <img src="assets/icone/JS.svg" alt="JavaScript" width="36" height="36" />
+                  <img src="assets/icones/JS.svg" alt="JavaScript" width="36" height="36" />
                   <span aria-hidden="true">JavaScript</span>
                 </li>
                 <li class="destaque__tecnologia">
-                  <img src="assets/icone/node-js.svg" alt="Node.js" width="36" height="36" />
+                  <img src="assets/icones/node-js.svg" alt="Node.js" width="36" height="36" />
                   <span aria-hidden="true">Node.js</span>
                 </li>
                 <li class="destaque__tecnologia">
-                  <img src="assets/icone/my-sql.svg" alt="MySQL" width="36" height="36" />
+                  <img src="assets/icones/my-sql.svg" alt="MySQL" width="36" height="36" />
                   <span aria-hidden="true">MySQL</span>
                 </li>
                 <li class="destaque__tecnologia">
-                  <img src="assets/icone/git.svg" alt="GitHub" width="36" height="36" />
+                  <img src="assets/icones/git.svg" alt="GitHub" width="36" height="36" />
                   <span aria-hidden="true">GitHub</span>
                 </li>
               </ul>
@@ -366,7 +366,7 @@
         <section id="sobre" class="secao secao--alternativa">
           <div class="limite-conteudo sobre">
             <div class="retrato" data-revelar="imagem" alt="Sua imagem">
-              <img src="assets/img/autor.jpg" alt="Sua imagem">
+              <img src="assets/imagens/sobre/autor.jpg" alt="Sua imagem">
             </div>
             
             <div data-revelar="direita">
@@ -553,10 +553,14 @@
                 >
                   <div class="carrossel-projeto__janela" tabindex="0">
                     <div class="carrossel-projeto__faixa">
-                      <img src="assets/img/cenario.png" alt="Aviso">
-                      <img src="assets/img/personagens.png" alt="Aviso">
-                      <img src="assets/img/itens e obstaculos .png" alt="Aviso">
-                      <img src="assets/img/tela_De_jogo.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/cenario-de-fundo.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/chao-plataforma-horizontal.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/decoracoes-horizontal.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/itens-horizontal.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/obstaculos-horizontal.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/personagem-animacoes-horizontal.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/game/telas-do-jogo-horizontal.png" alt="Aviso">
+                      
                     </div>
                   </div>
                   <div
@@ -567,12 +571,19 @@
                 </div>
                 <h3 class="cartao__titulo">Game FrontEnd</h3>
                 <p class="cartao__texto">
-                  Descreva aqui o objetivo do projeto e o que você aprendeu ao
-                  construí-lo.
+                  Jogo desenvolvido com HTML, CSS e JavaScript, 
+                  utilizando a API Canvas 2D para desenhar e atualizar os elementos na tela.
+                  A programação envolve lógica de movimentação do personagem, animações por 
+                  sprites, detecção de colisões com obstáculos, controle de pontuação e gerenciamento 
+                  dos estados do jogo, como início, execução e fim de partida.
+                  O projeto foi desenvolvido como prática de programação, 
+                  explorando a manipulação de elementos gráficos, estruturas condicionais, funções e lógica de interação.
                 </p>
                 <ul class="etiquetas">
-                  <li>Tecnologia</li>
-                  <li>Tecnologia</li>
+                  <li>CSS</li>
+                  <li>HTML</li>
+                  <li>JavaScript</li>
+                  <li>Canvas 2D</li>
                 </ul>
                 <div class="cartao__acoes">
                   <span > 
@@ -587,18 +598,58 @@
                 </div>
               </article>
               <article class="cartao" data-revelar="cima">
+                <div
+                  class="aviso-provisorio carrossel-projeto"
+                  data-carrossel-projeto
+                  role="group"
+                  aria-label="Imagens do projeto Calculadora"
+                  aria-roledescription="carrossel"
+                >
+                  <div class="carrossel-projeto__janela" tabindex="0">
+                    <div class="carrossel-projeto__faixa">
+                      <img src="assets/imagens/projetos/calculadora/calculadora.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/calculadora/calculadora-calculo.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/calculadora/calculadora-historico.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/calculadora/calculadora-servidor.png" alt="Aviso">
+                      <img src="assets/imagens/projetos/calculadora/calculadora-test.png" alt="Aviso">
+                    </div>
+                  </div>
+                  <div
+                    class="carrossel-projeto__paginacao"
+                    role="group"
+                    aria-label="Navegação das imagens"
+                  ></div>
+                </div>
                 <h3 class="cartao__titulo">Calculadora</h3>
                 <p class="cartao__texto">
-                  Descreva aqui o objetivo do projeto e o que você aprendeu ao
-                  construí-lo.
+                  Calculadora web de operações básicas, com interface em HTML e CSS
+                  e interação controlada por JavaScript. O JavaScript mantém os
+                  valores e a operação selecionada e envia os operandos por HTTP
+                  ao servidor Node.js, que valida a requisição e calcula soma,
+                  subtração, multiplicação ou divisão. O servidor registra as
+                  operações em um arquivo JSON e tenta persistir os resultados no
+                  MySQL; a consulta do histórico retorna os cinco cálculos mais
+                  recentes do usuário. O código separa interface, lógica, rotas e
+                  persistência, e conta com testes automatizados para cálculos,
+                  API, acesso a dados e interface.
                 </p>
                 <ul class="etiquetas">
-                  <li>Tecnologia</li>
-                  <li>Tecnologia</li>
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                  <li>Node.js</li>
+                  <li>MySQL</li>
                 </ul>
                 <div class="cartao__acoes">
-                  <span>Link do código (adicionar)</span
-                  ><span>Ver online (adicionar)</span>
+                  <span>
+                    <a
+                      href="https://github.com/brunotrigoa-agente01/calculadora-"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <em>Ver código</em>
+                    </a>
+                  </span>
                 </div>
               </article>
             </div>

@@ -3,56 +3,56 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/font-0.ttf) format("truetype");
+  src: url(assets/fontes/font-0.ttf) format("truetype");
 }
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/font-1.ttf) format("truetype");
+  src: url(assets/fontes/font-1.ttf) format("truetype");
 }
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(assets/font-2.ttf) format("truetype");
+  src: url(assets/fontes/font-2.ttf) format("truetype");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/font-3.ttf) format("truetype");
+  src: url(assets/fontes/font-3.ttf) format("truetype");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/font-4.ttf) format("truetype");
+  src: url(assets/fontes/font-4.ttf) format("truetype");
 }
 @font-face {
   font-family: "Sora";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(assets/font-5.ttf) format("truetype");
+  src: url(assets/fontes/font-5.ttf) format("truetype");
 }
 @font-face {
   font-family: "Sora";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/font-6.ttf) format("truetype");
+  src: url(assets/fontes/font-6.ttf) format("truetype");
 }
 @font-face {
   font-family: "Sora";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(assets/font-7.ttf) format("truetype");
+  src: url(assets/fontes/font-7.ttf) format("truetype");
 }
 
 *,
