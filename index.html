@@ -544,8 +544,28 @@
             </div>
             <div class="grade grade--2" data-escalonar>
               <article class="cartao" data-revelar="cima">
-                <span class="aviso-provisorio">Projeto provisório</span>
-                <h3 class="cartao__titulo">Nome do projeto 1</h3>
+                <div
+                  class="aviso-provisorio carrossel-projeto"
+                  data-carrossel-projeto
+                  role="group"
+                  aria-label="Imagens do projeto Game FrontEnd"
+                  aria-roledescription="carrossel"
+                >
+                  <div class="carrossel-projeto__janela" tabindex="0">
+                    <div class="carrossel-projeto__faixa">
+                      <img src="assets/img/cenario.png" alt="Aviso">
+                      <img src="assets/img/personagens.png" alt="Aviso">
+                      <img src="assets/img/itens e obstaculos .png" alt="Aviso">
+                      <img src="assets/img/tela_De_jogo.png" alt="Aviso">
+                    </div>
+                  </div>
+                  <div
+                    class="carrossel-projeto__paginacao"
+                    role="group"
+                    aria-label="Navegação das imagens"
+                  ></div>
+                </div>
+                <h3 class="cartao__titulo">Game FrontEnd</h3>
                 <p class="cartao__texto">
                   Descreva aqui o objetivo do projeto e o que você aprendeu ao
                   construí-lo.
@@ -555,13 +575,20 @@
                   <li>Tecnologia</li>
                 </ul>
                 <div class="cartao__acoes">
-                  <span>Link do código (adicionar)</span
-                  ><span>Ver online (adicionar)</span>
+                  <span > 
+                    <a href="https://github.com/brunogeass200-ux/aula_game_front/tree/main" target="_blank">
+                    <em>Ver código  </em></a>
+                </span>
+                  > 
+                  <span > 
+                    <a href="https://brunogeass200-ux.github.io/aula_game_front/" target="_blank">
+                    <em>Jogar o Game</em></a>
+                </span>
                 </div>
               </article>
               <article class="cartao" data-revelar="cima">
-                <span class="aviso-provisorio">Projeto provisório</span>
-                <h3 class="cartao__titulo">Nome do projeto 2</h3>
+                <span class="aviso-provisorio"><img src="img/aviso.svg" alt="Aviso"></span>
+                <h3 class="cartao__titulo">Calculadora</h3>
                 <p class="cartao__texto">
                   Descreva aqui o objetivo do projeto e o que você aprendeu ao
                   construí-lo.
@@ -759,5 +786,19 @@
         </div>
       </footer>
     </div>
+    <dialog
+      class="lightbox"
+      data-lightbox-projeto
+      aria-label="Imagem ampliada do projeto"
+    >
+      <button
+        class="lightbox__fechar"
+        data-lightbox-fechar
+        type="button"
+        aria-label="Fechar imagem ampliada"
+        autofocus
+      >×</button>
+      <img class="lightbox__imagem" alt="">
+    </dialog>
   </body>
 </html>
