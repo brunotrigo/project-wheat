@@ -761,6 +761,29 @@ body.bt,
   padding: 26px;
   display: grid;
   gap: 12px;
+  container-type: inline;
+}
+.conhecimentos__cursor {
+  width: 50px;
+  position: absolute;
+  /* Hotspot do SVG de 50px depois da redução para scale(0.85) no clique. */
+  left: calc(var(--conhecimentos-clique-x, 50%) + 5cqw - 6.4px);
+  top: calc(var(--conhecimentos-clique-y, 50%) - 15cqh - 10.97px);
+  filter: brightness(0.2) invert(1.2);
+  animation: cursor-clique 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.conhecimentos__cursor__efeito {
+  width: 50px;
+  position: fixed;
+  left: calc(var(--conhecimentos-clique-x, 50%) - 25px);
+  top: calc(var(--conhecimentos-clique-y, 50%) - 25px);
+  z-index: 30;
+  opacity: 0;
+  transform: scale(0.3);
+  transform-origin: center;
+  animation: efeito-clique 3.5s ease-in-out infinite;
+  pointer-events: none;
 }
 .conhecimentos__seletor-cabecalho {
   display: flex;
@@ -1311,6 +1334,66 @@ html.movimento-pronto
 @keyframes digitacao-trigo {
   to {
     clip-path: inset(0);
+  }
+}
+@keyframes cursor-clique {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  35% {
+    transform: translate(-5cqw, 15cqh) scale(1);
+  }
+
+  45% {
+    transform: translate(-5cqw, 15cqh) scale(0.85);
+  }
+
+  55% {
+    transform: translate(-5cqw, 15cqh) scale(1);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes efeito-clique {
+  0%, 45% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  48% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  62% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
   }
 }
 

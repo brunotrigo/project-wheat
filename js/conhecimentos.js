@@ -287,4 +287,51 @@ export function iniciarConhecimentos() {
 
   seletor?.addEventListener("change", atualizarConhecimentos);
   atualizarConhecimentos();
+
+  const painel = document.querySelector(".conhecimentos__seletor");
+  const efeito = painel?.querySelector(".conhecimentos__cursor__efeito");
+  if (!painel || !seletor || !efeito) return;
+
+  // Mantém o efeito acima da camada nativa do campo select.
+  document.body.append(efeito);
+
+  let quadroAgendado = 0;
+  const posicionarCliqueIlustrativo = () => {
+    cancelAnimationFrame(quadroAgendado);
+    quadroAgendado = requestAnimationFrame(() => {
+      const painelRect = painel.getBoundingClientRect();
+      const seletorRect = seletor.getBoundingClientRect();
+      const bordas = getComputedStyle(painel);
+      const bordaEsquerda = parseFloat(bordas.borderLeftWidth) || 0;
+      const bordaSuperior = parseFloat(bordas.borderTopWidth) || 0;
+
+      // O ponto fica na faixa direita do campo e acompanha sua largura real.
+      const alvoX = seletorRect.left + seletorRect.width * 0.89;
+      const alvoY = seletorRect.top + seletorRect.height / 2;
+      const pontoPainelX = alvoX - painelRect.left - bordaEsquerda;
+      const pontoPainelY = alvoY - painelRect.top - bordaSuperior;
+
+      painel.style.setProperty("--conhecimentos-clique-x", `${pontoPainelX}px`);
+      painel.style.setProperty("--conhecimentos-clique-y", `${pontoPainelY}px`);
+      efeito.style.setProperty("--conhecimentos-clique-x", `${alvoX}px`);
+      efeito.style.setProperty("--conhecimentos-clique-y", `${alvoY}px`);
+    });
+  };
+
+  if ("ResizeObserver" in window) {
+    const observador = new ResizeObserver(posicionarCliqueIlustrativo);
+    observador.observe(painel);
+    observador.observe(seletor);
+  }
+
+  window.addEventListener("resize", posicionarCliqueIlustrativo, { passive: true });
+  window.addEventListener("scroll", posicionarCliqueIlustrativo, { passive: true });
+  painel.addEventListener("transitionend", posicionarCliqueIlustrativo);
+  window.visualViewport?.addEventListener("resize", posicionarCliqueIlustrativo, {
+    passive: true,
+  });
+  window.visualViewport?.addEventListener("scroll", posicionarCliqueIlustrativo, {
+    passive: true,
+  });
+  posicionarCliqueIlustrativo();
 }
