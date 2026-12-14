@@ -93,18 +93,4 @@ export function iniciarHero() {
   ) {
     hero.classList.add("entrada-pronta");
   }
-
-  const secaoSeguinte = hero?.nextElementSibling;
-  if (hero && secaoSeguinte && "IntersectionObserver" in window) {
-    const observadorReveal = new IntersectionObserver(
-      ([entrada]) => {
-        hero.classList.toggle(
-          "destaque--imagem-oculta",
-          entrada.isIntersecting,
-        );
-      },
-      { threshold: 0.01 },
-    );
-    observadorReveal.observe(secaoSeguinte);
-  }
 }

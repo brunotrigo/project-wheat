@@ -1,13 +1,26 @@
-.destaque {
+.destaque-trilho {
   position: relative;
+  z-index: 1;
+  height: 200vh;
+  height: 200svh;
+}
+.destaque {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   overflow: hidden;
   isolation: isolate;
   background: var(--bt-fundo);
+  height: 100vh;
   height: 100svh;
+  min-height: 100vh;
   min-height: 100svh;
   padding-top: 150px;
   display: flex;
   align-items: top center;
+}
+.destaque-trilho > .destaque {
+  scroll-margin-top: 96px;
 }
 .destaque__imagem {
   position: absolute;
@@ -19,10 +32,9 @@
   mix-blend-mode: lighten;
 }
 .destaque__imagem-camada {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 1;
-  pointer-events: none;
 }
 .destaque__imagem-camada--superior {
   clip-path: inset(0 0 calc(50% - 1px) 0);
@@ -30,12 +42,13 @@
 .destaque__imagem-camada--inferior {
   clip-path: inset(calc(50% - 1px) 0 0);
 }
-.destaque--imagem-oculta .destaque__imagem-camada {
-  visibility: hidden;
-}
-.destaque + .frase-destaque {
+.destaque-trilho + .frase-destaque {
   position: relative;
-  z-index: 3;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: -100vh;
+  margin-top: -100svh;
   background:
     radial-gradient(
       60% 120% at 20% 0%,
@@ -294,7 +307,9 @@
 }
 @media (max-width: 960px) {
   .destaque {
+    height: 100vh;
     height: 100svh;
+    min-height: 100vh;
     min-height: 100svh;
     flex-direction: row;
     align-items: center;
@@ -342,7 +357,9 @@
 }
 @media (max-width: 800px) {
   .destaque {
+    height: 100vh;
     height: 100svh;
+    min-height: 100vh;
     min-height: 100svh;
    
   }
@@ -422,7 +439,9 @@
 }
 @media (min-width: 961px) and (max-height: 820px) {
   .destaque {
+    height: 100vh;
     height: 100svh;
+    min-height: 100vh;
     min-height: 100svh;
   }
   .destaque__conteudo {
