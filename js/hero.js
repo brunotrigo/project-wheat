@@ -87,10 +87,69 @@ export function iniciarHero() {
   iniciarCarrosselTecnologias();
 
   const hero = document.querySelector(".destaque");
-  if (
-    hero &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  const imagensHero = hero
+    ? Array.from(hero.querySelectorAll(".destaque__imagem"))
+    : [];
+
+  if (!hero) return;
+
+  const prefereMovimentoReduzido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  let pedidoAnimacao = null;
+
+  const atualizarParallaxHero = () => {
+    pedidoAnimacao = null;
+
+    const limite = hero.offsetHeight;
+    if (!limite) return;
+
+    const progresso = Math.min(
+      1,
+      Math.max(0, -hero.getBoundingClientRect().top / limite),
+    );
+    const deslocamentoMaximo = window.innerWidth < 961 ? 18 : 32;
+    const deslocamento = progresso * deslocamentoMaximo;
+
+    imagensHero.forEach((imagem) => {
+      imagem.style.setProperty(
+        "--hero-parallax-y",
+        `${deslocamento.toFixed(2)}px`,
+      );
+    });
+  };
+
+  const agendarParallaxHero = () => {
+    if (pedidoAnimacao !== null) return;
+    pedidoAnimacao = window.requestAnimationFrame(atualizarParallaxHero);
+  };
+
+  const ativarParallax = () => {
     hero.classList.add("entrada-pronta");
+    window.addEventListener("scroll", agendarParallaxHero, { passive: true });
+    window.addEventListener("resize", agendarParallaxHero);
+    atualizarParallaxHero();
+  };
+
+  const desativarParallax = () => {
+    window.removeEventListener("scroll", agendarParallaxHero);
+    window.removeEventListener("resize", agendarParallaxHero);
+    imagensHero.forEach((imagem) => {
+      imagem.style.removeProperty("--hero-parallax-y");
+    });
+  };
+
+  if (!prefereMovimentoReduzido.matches) {
+    ativarParallax();
+  } else {
+    desativarParallax();
   }
+
+  prefereMovimentoReduzido.addEventListener("change", (evento) => {
+    if (evento.matches) {
+      desativarParallax();
+    } else {
+      ativarParallax();
+    }
+  });
 }

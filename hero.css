@@ -10,6 +10,7 @@
   align-items: top center;
 }
 .destaque__imagem {
+  --hero-parallax-y: 0px;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -17,6 +18,8 @@
   object-fit: cover;
   object-position: center bottom;
   mix-blend-mode: lighten;
+  transform: translate3d(0, var(--hero-parallax-y), 0);
+  will-change: transform;
 }
 .destaque__imagem-camada {
   position: absolute;
@@ -431,7 +434,7 @@
 }
 @media (min-width: 961px) {
   .destaque__imagem {
-    transform: scale(1.18);
+    transform: translate3d(0, var(--hero-parallax-y), 0) scale(1.18);
     transform-origin: right center;
   }
 }
