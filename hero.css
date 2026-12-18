@@ -35,6 +35,11 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  opacity: 1;
+  transition: opacity 700ms ease;
+}
+.destaque__imagem-camada.is-fading {
+  opacity: 0;
 }
 .destaque__imagem-camada--superior {
   clip-path: inset(0 0 calc(50% - 1px) 0);
@@ -477,6 +482,9 @@
   }
   .destaque__tecnologias-lista,
   .destaque__tecnologias-controle {
+    transition: none;
+  }
+  .destaque__imagem-camada {
     transition: none;
   }
 }
