@@ -294,6 +294,25 @@ export function iniciarConhecimentos() {
 
   // Mantém o efeito acima da camada nativa do campo select.
   document.body.append(efeito);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const iniciarAnimacao = () => {
+      painel.classList.add("conhecimentos__animacao-iniciada");
+      document.body.classList.add("conhecimentos__animacao-iniciada");
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observador = new IntersectionObserver((entradas, observer) => {
+        if (!entradas.some((entrada) => entrada.isIntersecting)) return;
+
+        iniciarAnimacao();
+        observer.disconnect();
+      });
+
+      observador.observe(painel);
+    } else {
+      iniciarAnimacao();
+    }
+  }
 
   let quadroAgendado = 0;
   const posicionarCliqueIlustrativo = () => {

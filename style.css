@@ -480,11 +480,11 @@ body.bt,
   transform: translateX(-50%);
 }
 .carrossel-projeto__paginacao button {
-  width: 9px;
-  height: 9px;
+  width: 15px;
+  height: 10px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
+  border-radius: 25px;
   background: rgba(5, 16, 29, 0.65);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
   cursor: pointer;
@@ -606,9 +606,6 @@ body.bt,
 
 .grade--2 {
   grid-template-columns: repeat(2, 1fr);
-}
-.grade--3 {
-  grid-template-columns: repeat(3, 1fr);
 }
 .cartao {
   background: var(--bt-superficie);
@@ -770,7 +767,7 @@ body.bt,
   left: calc(var(--conhecimentos-clique-x, 50%) + 5cqw - 6.4px);
   top: calc(var(--conhecimentos-clique-y, 50%) - 15cqh - 10.97px);
   filter: brightness(0.2) invert(1.2);
-  animation: cursor-clique 3.5s ease-in-out infinite;
+  opacity: 0;
   pointer-events: none;
 }
 .conhecimentos__cursor__efeito {
@@ -782,8 +779,14 @@ body.bt,
   opacity: 0;
   transform: scale(0.3);
   transform-origin: center;
-  animation: efeito-clique 3.5s ease-in-out infinite;
   pointer-events: none;
+}
+.conhecimentos__seletor.conhecimentos__animacao-iniciada
+  .conhecimentos__cursor {
+  animation: cursor-clique 3.5s ease-in-out 3 forwards;
+}
+body.conhecimentos__animacao-iniciada .conhecimentos__cursor__efeito {
+  animation: efeito-clique 3.5s ease-in-out 3 forwards;
 }
 .conhecimentos__seletor-cabecalho {
   display: flex;
@@ -1113,9 +1116,6 @@ body.bt,
 
 /* Responsivo */
 @media (max-width: 960px) {
-  .grade--3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .origem,
   .sobre,
   .conhecimentos {
@@ -1137,6 +1137,8 @@ body.bt,
     gap: 24px;
   }
   .conhecimentos__seletor {
+    position: static;
+    top: auto;
     padding: 16px;
     gap: 8px;
   }
@@ -1267,8 +1269,7 @@ body.bt,
     width: calc(100% - 46px);
     margin-left: 46px;
   }
-  .grade--2,
-  .grade--3 {
+  .grade--2 {
     grid-template-columns: 1fr;
   }
   .linha-do-tempo {

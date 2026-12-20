@@ -19,41 +19,29 @@
   display: flex;
   align-items: top center;
 }
+.destaque,
+.destaque * {
+  /*animation: none !important;*/
+}
+.destaque::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(2, 7, 17, 0.82) 0%, rgba(2, 7, 17, 0.48) 38%, rgba(2, 7, 17, 0.08) 68%),
+    linear-gradient(180deg, rgba(2, 7, 17, 0.18) 0%, transparent 55%, rgba(2, 7, 17, 0.24) 100%);
+  pointer-events: none;
+}
 .destaque-trilho > .destaque {
   scroll-margin-top: 96px;
 }
-.destaque__imagem {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-  mix-blend-mode: lighten;
-}
-.destaque__imagem-camada {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 1;
-  transition: opacity 700ms ease;
-}
-.destaque__imagem-camada.is-fading {
-  opacity: 0;
-}
-.destaque__imagem-camada--superior {
-  clip-path: inset(0 0 calc(50% - 1px) 0);
-}
-.destaque__imagem-camada--inferior {
-  clip-path: inset(calc(50% - 1px) 0 0);
-}
 .destaque-trilho + .frase-destaque {
   position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  min-height: 100svh;
+  z-index: 1;
   margin-top: -100vh;
   margin-top: -100svh;
+  padding-bottom: 64px;
   background:
     radial-gradient(
       60% 120% at 20% 0%,
@@ -62,10 +50,88 @@
     ),
     var(--bt-fundo);
 }
+.destaque-trilho + .frase-destaque + #origem {
+  z-index: 2;
+}
+.destaque-trilho + .frase-destaque::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px 0 auto;
+  height: calc(100vh - 1px);
+  height: calc(100svh - 1px);
+  content: "";
+  background: inherit;
+  pointer-events: none;
+}
+@media (max-width: 420px) {
+  .destaque-trilho + .frase-destaque {
+    padding-bottom: 48px;
+  }
+}
+@media (min-width: 961px) and (max-height: 820px) {
+  .destaque-trilho + .frase-destaque {
+    padding-bottom: 40px;
+  }
+}
 .destaque > .limite-conteudo {
   position: relative;
   z-index: 2;
   width: 100%;
+}
+.destaque__visual {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+.destaque__visual.is-paused {
+  visibility: hidden;
+}
+.destaque__camada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+}
+.destaque__camada--fundo {
+  z-index: 1;
+}
+.destaque__camada--reflexo {
+  z-index: 2;
+  /*animation: heroi-brilho 8s ease-in-out infinite;*/
+}
+.destaque__camada--circuitos {
+  z-index: 3;
+  /*animation: heroi-circuitos 12s ease-in-out infinite;*/
+}
+.destaque__camada--espiga {
+  z-index: 4;
+}
+.destaque__camada--particulas {
+  z-index: 5;
+  /*animation: heroi-particulas 12s ease-in-out infinite;*/
+}
+@keyframes heroi-brilho {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+@keyframes heroi-circuitos {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+@keyframes heroi-particulas {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 .destaque__conteudo {
   position: relative;
@@ -117,12 +183,6 @@
 .destaque.entrada-pronta .destaque__marcadores {
   animation-delay: 700ms;
 }
-.destaque.entrada-pronta .destaque__imagem-camada--superior {
-  animation: hero-imagem-superior 1800ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.destaque.entrada-pronta .destaque__imagem-camada--inferior {
-  animation: hero-imagem-inferior 1800ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
 @keyframes hero-entrada {
   from {
     opacity: 0;
@@ -133,30 +193,13 @@
     transform: translateY(0);
   }
 }
-@keyframes hero-imagem-superior {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes hero-imagem-inferior {
-  from {
-    transform: translateY(50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .destaque.entrada-pronta .rotulo,
   .destaque.entrada-pronta .destaque__titulo-primeira-linha,
   .destaque.entrada-pronta .destaque__titulo > span:not(.destaque__titulo-primeira-linha),
   .destaque.entrada-pronta .destaque__texto,
   .destaque.entrada-pronta .destaque__acoes,
-  .destaque.entrada-pronta .destaque__marcadores,
-  .destaque.entrada-pronta .destaque__imagem-camada {
+  .destaque.entrada-pronta .destaque__marcadores {
     animation: none;
   }
 }
@@ -327,18 +370,6 @@
     max-width: 50%;
     padding: 36px 0 20px;
   }
-  .destaque__imagem {
-    position: absolute;
-    inset: 0 0 0 auto;
-    order: 1;
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    object-fit: cover;
-    object-position: right center;
-    mix-blend-mode: normal;
-  }
   .destaque__tecnologias {
     right: 16px;
     bottom: auto;
@@ -382,6 +413,9 @@
     padding: 24px 0 ;
     transform: translateY(-100px);
   }
+  .destaque__camada {
+    object-position: 72% center;
+  }
 
   .destaque__titulo {
     font-size: clamp(36px, 10vw, 48px);
@@ -396,19 +430,6 @@
     align-items: center;
   }
 
-  .destaque__imagem {
-    position: absolute;
-    inset: 0 0 0 auto;
-    order: 1;
-    width: 100%;
-    height: 100%;
-    opacity: 0.3;
-    margin: 0;
-    object-fit: cover;
-    object-position: right center;
-
-    mix-blend-mode: normal;
-  }
   .destaque__tecnologias {
     top: auto;
     bottom: 40px;
@@ -455,26 +476,14 @@
   .destaque__titulo {
     font-size: clamp(38px, 2.9vw, 50px);
   }
-  .destaque__imagem {
-    position: absolute;
-    inset: 0 0 0 auto;
-    order: 1;
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    object-fit: cover;
-    object-position: right top;
-    mix-blend-mode: normal;
-  }
-}
-@media (min-width: 961px) {
-  .destaque__imagem {
-    transform: scale(1.18);
-    transform-origin: right center;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .destaque__camada--reflexo,
+  .destaque__camada--circuitos,
+  .destaque__camada--espiga,
+  .destaque__camada--particulas {
+    /*animation: none;*/
+  }
   .destaque.entrada-pronta .destaque__tecnologia {
     animation: none;
     opacity: 1;
@@ -482,9 +491,6 @@
   }
   .destaque__tecnologias-lista,
   .destaque__tecnologias-controle {
-    transition: none;
-  }
-  .destaque__imagem-camada {
     transition: none;
   }
 }
