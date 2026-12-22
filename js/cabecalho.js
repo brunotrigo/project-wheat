@@ -1,9 +1,13 @@
 export function iniciarCabecalho() {
   const cabecalho = document.querySelector(".cabecalho");
-  if (!cabecalho) return;
+  const proximaSecao = document.querySelector(".frase-destaque");
+  if (!cabecalho || !proximaSecao) return;
 
   const atualizarCabecalho = () => {
-    cabecalho.classList.toggle("cabecalho--rolado", window.scrollY > 24);
+    const chegouAoCabecalho =
+      proximaSecao.getBoundingClientRect().top <= cabecalho.offsetHeight;
+
+    cabecalho.classList.toggle("cabecalho--rolado", chegouAoCabecalho);
   };
 
   atualizarCabecalho();

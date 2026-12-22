@@ -3,6 +3,11 @@ export function iniciarProjetos() {
   const imagemLightbox = lightbox?.querySelector(".lightbox__imagem");
   const botaoFecharLightbox = lightbox?.querySelector("[data-lightbox-fechar]");
   let janelaCarrosselAnterior = null;
+  const atualizarAutoplays = new Set();
+  const atualizarTodosAutoplays = () =>
+    atualizarAutoplays.forEach((atualizarAutoplay) => atualizarAutoplay());
+
+  document.addEventListener("visibilitychange", atualizarTodosAutoplays);
 
   botaoFecharLightbox?.addEventListener("click", () => lightbox.close());
   lightbox?.addEventListener("keydown", (evento) => {
@@ -19,6 +24,7 @@ export function iniciarProjetos() {
     }
     janelaCarrosselAnterior = null;
     imagemLightbox?.removeAttribute("src");
+    atualizarTodosAutoplays();
   });
 
   document.querySelectorAll("[data-carrossel-projeto]").forEach((carrossel) => {
@@ -57,6 +63,7 @@ export function iniciarProjetos() {
       janelaCarrosselAnterior = janela;
       janela?.focus({ preventScroll: true });
       lightbox.showModal();
+      atualizarTodosAutoplays();
     });
 
     const moverImagem = (direcao) => {
@@ -70,29 +77,35 @@ export function iniciarProjetos() {
     });
 
     let temporizadorAutoplay = null;
+    let estaVisivel = false;
     const pararAutoplay = () => {
       window.clearInterval(temporizadorAutoplay);
       temporizadorAutoplay = null;
     };
-    const iniciarAutoplay = () => {
-      if (
-        temporizadorAutoplay !== null ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.hidden ||
-        lightbox?.open
-      ) {
-        return;
-      }
-      temporizadorAutoplay = window.setInterval(() => moverImagem(1), 6000);
-    };
+    const atualizarAutoplay = () => {
+      const deveExecutar =
+        estaVisivel &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        !document.hidden &&
+        !lightbox?.open;
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
+      if (!deveExecutar) {
         pararAutoplay();
-      } else {
-        iniciarAutoplay();
+      } else if (temporizadorAutoplay === null) {
+        temporizadorAutoplay = window.setInterval(() => moverImagem(1), 6000);
       }
-    });
-    iniciarAutoplay();
+    };
+    atualizarAutoplays.add(atualizarAutoplay);
+
+    if ("IntersectionObserver" in window) {
+      const observadorVisibilidade = new IntersectionObserver(([entrada]) => {
+        estaVisivel = entrada.isIntersecting && entrada.intersectionRatio > 0;
+        atualizarAutoplay();
+      });
+      observadorVisibilidade.observe(carrossel);
+    } else {
+      estaVisivel = true;
+      atualizarAutoplay();
+    }
   });
 }
