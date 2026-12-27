@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1648" height="928" viewBox="0 0 1648 928" role="img" aria-labelledby="title desc">
+<title id="title">Project Wheat — Fundo realista</title><desc id="desc">Fundo noturno azul-marinho com atmosfera, vinheta e horizonte distante.</desc>
+<defs>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#01030a"/><stop offset=".42" stop-color="#030c1b"/><stop offset=".78" stop-color="#071528"/><stop offset="1" stop-color="#020711"/>
+  </linearGradient>
+  <radialGradient id="right-haze" cx="82%" cy="58%" r="60%">
+    <stop offset="0" stop-color="#17334c" stop-opacity=".42"/><stop offset=".45" stop-color="#0b1d31" stop-opacity=".2"/><stop offset="1" stop-color="#020711" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="horizon-blue" cx="50%" cy="100%" r="60%">
+    <stop offset="0" stop-color="#49617a" stop-opacity=".22"/><stop offset=".32" stop-color="#1a3552" stop-opacity=".13"/><stop offset="1" stop-color="#020711" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="flare" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#fffce0" stop-opacity="1"/><stop offset=".12" stop-color="#ffe69a" stop-opacity=".98"/><stop offset=".32" stop-color="#ffb633" stop-opacity=".72"/><stop offset=".62" stop-color="#ee851a" stop-opacity=".22"/><stop offset="1" stop-color="#d45e0b" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bokeh" cx="42%" cy="35%" r="65%">
+    <stop offset="0" stop-color="#fff4c3"/><stop offset=".22" stop-color="#ffd06d"/><stop offset=".58" stop-color="#e88a26" stop-opacity=".8"/><stop offset="1" stop-color="#b54c0b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2=".15">
+    <stop offset="0" stop-color="#713207"/><stop offset=".12" stop-color="#c47a20"/><stop offset=".27" stop-color="#fff0a6"/><stop offset=".39" stop-color="#d58b2b"/><stop offset=".56" stop-color="#fff4bd"/><stop offset=".72" stop-color="#a85512"/><stop offset=".88" stop-color="#f4c261"/><stop offset="1" stop-color="#6c3008"/>
+  </linearGradient>
+  <linearGradient id="grain-gold" x1="0" y1="0" x2="1" y2=".1">
+    <stop offset="0" stop-color="#5a2606"/><stop offset=".10" stop-color="#8d480d"/><stop offset=".24" stop-color="#c77b23"/><stop offset=".38" stop-color="#f2c66d"/><stop offset=".48" stop-color="#fff1b3"/><stop offset=".57" stop-color="#f6d27f"/><stop offset=".68" stop-color="#c27a22"/><stop offset=".82" stop-color="#783608"/><stop offset=".94" stop-color="#d89537"/><stop offset="1" stop-color="#622a07"/>
+  </linearGradient>
+  <linearGradient id="grain-light" x1="0" y1="0" x2=".9" y2=".2">
+    <stop offset="0" stop-color="#a65b13"/><stop offset=".24" stop-color="#e7a746"/><stop offset=".46" stop-color="#fff4bc"/><stop offset=".62" stop-color="#efbd5c"/><stop offset=".8" stop-color="#b86618"/><stop offset="1" stop-color="#f8d77e"/>
+  </linearGradient>
+  <linearGradient id="grain-shadow" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#351604"/><stop offset=".5" stop-color="#7e3b0b"/><stop offset="1" stop-color="#321403"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#713407"/><stop offset=".2" stop-color="#d28c2d"/><stop offset=".42" stop-color="#fff0a2"/><stop offset=".55" stop-color="#fff8ca"/><stop offset=".72" stop-color="#bc711e"/><stop offset="1" stop-color="#542407"/>
+  </linearGradient>
+  <linearGradient id="chip-face" x1="0" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#fff1aa"/><stop offset=".12" stop-color="#d68d2d"/><stop offset=".32" stop-color="#75400f"/><stop offset=".68" stop-color="#2d1a0d"/><stop offset=".88" stop-color="#a9661f"/><stop offset="1" stop-color="#ffe19a"/>
+  </linearGradient>
+  <linearGradient id="chip-center" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070c13"/><stop offset=".55" stop-color="#33210f"/><stop offset="1" stop-color="#0a0b0d"/>
+  </linearGradient>
+  <linearGradient id="trace" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff0ac" stop-opacity=".92"/><stop offset=".35" stop-color="#f7ac3f" stop-opacity=".75"/><stop offset="1" stop-color="#b85a12" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff1af" stop-opacity=".78"/><stop offset=".16" stop-color="#f4aa3b" stop-opacity=".48"/><stop offset=".52" stop-color="#c76a1c" stop-opacity=".16"/><stop offset="1" stop-color="#80380c" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="soft-amber">
+    <stop offset="0" stop-color="#ffd77a" stop-opacity=".62"/><stop offset=".45" stop-color="#e88923" stop-opacity=".2"/><stop offset="1" stop-color="#d36b0d" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow-small" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow-med" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow-wide" x="-180%" y="-300%" width="460%" height="700%"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="glow-huge" x="-250%" y="-450%" width="600%" height="1000%"><feGaussianBlur stdDeviation="42"/></filter>
+  <filter id="blur-ground" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="grain-texture" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="8" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer>
+  </filter>
+  <filter id="edge-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  <filter id="kernel-depth" x="-45%" y="-45%" width="190%" height="190%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur"/><feOffset in="blur" dx="2.2" dy="3" result="shadow"/>
+    <feFlood flood-color="#241004" flood-opacity=".78" result="shadowColor"/><feComposite in="shadowColor" in2="shadow" operator="in" result="shadowFill"/>
+    <feMerge><feMergeNode in="shadowFill"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="kernel-specular" x="-35%" y="-35%" width="170%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation=".45" result="alpha"/>
+    <feSpecularLighting in="alpha" surfaceScale="3.5" specularConstant=".72" specularExponent="18" lighting-color="#fff3c4" result="spec">
+      <fePointLight x="1210" y="300" z="150"/>
+    </feSpecularLighting>
+    <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="specClip"/></feMerge>
+  </filter>
+</defs>
+<g id="background" inkscape:groupmode="layer" inkscape:label="01 - Fundo e atmosfera">
+ <rect width="1648" height="928" fill="url(#night)"/>
+ <rect width="1648" height="928" fill="url(#right-haze)"/>
+ <ellipse cx="1335" cy="788" rx="520" ry="150" fill="url(#horizon-blue)" opacity=".95"/>
+ <ellipse cx="1550" cy="260" rx="270" ry="500" fill="#0b1b2d" opacity=".12" filter="url(#glow-huge)"/>
+ <path d="M0 814 C260 812 510 814 760 813 C1030 811 1320 814 1648 810 L1648 928 L0 928Z" fill="#02050b" opacity=".66"/>
+ <path d="M0 815 C360 814 750 815 1030 814 C1270 813 1460 814 1648 811" fill="none" stroke="#263d55" stroke-width="8" opacity=".09" filter="url(#blur-ground)"/>
+ <path d="M0 817 C360 816 760 817 1050 816 C1290 815 1460 816 1648 813" fill="none" stroke="#29425a" stroke-width="1.4" opacity=".28"/>
+ <ellipse cx="1300" cy="812" rx="360" ry="42" fill="#d78a36" opacity=".05" filter="url(#glow-wide)"/>
+</g>
+</svg>
