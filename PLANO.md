@@ -4,7 +4,7 @@
 
 O Project Wheat é o portfólio pessoal de Bruno Trigo. A identidade usa o trigo como metáfora de crescimento por estudo, prática e projetos. O conteúdo do portfólio continua sendo HTML; CSS e JavaScript puro cuidam da apresentação e das interações.
 
-O site atual está preparado para publicação como página estática. A publicação oficial ainda não foi realizada neste plano.
+O site está publicado como página estática no GitHub Pages: <https://brunotrigo.github.io/project-wheat/>. A publicação oficial foi confirmada após o push para `main` e a conclusão bem-sucedida do workflow do GitHub Pages.
 
 ## 2. Estado atual do projeto
 
@@ -106,12 +106,11 @@ A validação manual de menu, carrosséis, lightbox, navegação e responsividad
 
 ## 5. Pendências
 
-Antes de considerar a publicação oficial concluída, ainda é útil:
+Como manutenção contínua, ainda é útil:
 
-- Conferir o resultado servido pelo caminho de publicação do GitHub Pages e os recursos locais.
 - Registrar as verificações manuais de acessibilidade e responsividade que forem efetivamente realizadas.
 
-A auditoria do ambiente não identificou um impedimento de arquitetura para servir o HTML estático no GitHub Pages. A publicação oficial permanece pendente e não é considerada concluída.
+A conferência do endereço público e dos recursos locais foi realizada nesta publicação. Não foi identificado impedimento técnico para a hospedagem atual.
 
 ## 6. Melhorias opcionais futuras
 
@@ -134,4 +133,4 @@ Estas ideias não são funcionalidades atuais nem pré-requisitos conhecidos par
 
 ## 8. Situação para publicação
 
-O projeto tem uma saída estática gerada e não há dependência de build no navegador. Não foi identificada uma barreira técnica conhecida para disponibilizá-lo no GitHub Pages. A validação manual dos fluxos principais foi confirmada pelo usuário. A publicação oficial ainda não ocorreu e deve ser confirmada no endereço público depois do envio para a branch de publicação.
+O projeto tem uma saída estática gerada e não há dependência de build no navegador. A validação manual dos fluxos principais foi confirmada pelo usuário. A publicação oficial está confirmada no GitHub Pages; a URL pública respondeu com o conteúdo do portfólio após o push para `main` e o workflow de Pages concluiu com sucesso.
