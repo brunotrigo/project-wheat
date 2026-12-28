@@ -323,6 +323,14 @@ export function iniciarConhecimentos() {
       const bordas = getComputedStyle(painel);
       const bordaEsquerda = parseFloat(bordas.borderLeftWidth) || 0;
       const bordaSuperior = parseFloat(bordas.borderTopWidth) || 0;
+      const larguraConteudo =
+        painel.clientWidth -
+        (parseFloat(bordas.paddingLeft) || 0) -
+        (parseFloat(bordas.paddingRight) || 0);
+      const alturaConteudo =
+        painel.clientHeight -
+        (parseFloat(bordas.paddingTop) || 0) -
+        (parseFloat(bordas.paddingBottom) || 0);
 
       // O ponto fica na faixa direita do campo e acompanha sua largura real.
       const alvoX = seletorRect.left + seletorRect.width * 0.89;
@@ -332,6 +340,14 @@ export function iniciarConhecimentos() {
 
       painel.style.setProperty("--conhecimentos-clique-x", `${pontoPainelX}px`);
       painel.style.setProperty("--conhecimentos-clique-y", `${pontoPainelY}px`);
+      painel.style.setProperty(
+        "--conhecimentos-deslocamento-x",
+        `${larguraConteudo * 0.05}px`,
+      );
+      painel.style.setProperty(
+        "--conhecimentos-deslocamento-y",
+        `${Math.min(72, Math.max(18, alturaConteudo * 0.15))}px`,
+      );
       efeito.style.setProperty("--conhecimentos-clique-x", `${alvoX}px`);
       efeito.style.setProperty("--conhecimentos-clique-y", `${alvoY}px`);
     });
