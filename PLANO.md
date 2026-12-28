@@ -102,13 +102,12 @@ Não reorganizar arquivos ou adicionar dependências sem uma necessidade técnic
 - Comparação do conteúdo dos recursos do experimento com o projeto principal: todos os arquivos binários de recursos tinham cópia idêntica na pasta `assets/`.
 - Comparação dos dados de partículas: os dados oficiais e experimentais são idênticos, com 561 círculos e 90 caminhos.
 
-A validação visual e interativa em desktop e celular não foi concluída neste ambiente: as tentativas de inicialização do Edge headless falharam. Isso não demonstra uma falha do site; essa verificação permanece sem resultado. Não há medições quantitativas registradas para FPS, memória, CPU/GPU ou carregamento.
+A validação manual de menu, carrosséis, lightbox, navegação e responsividade foi realizada; o usuário confirmou funcionamento normal. Essa confirmação é o resultado registrado para esses fluxos. Não há medições quantitativas registradas para FPS, memória, CPU/GPU ou carregamento.
 
 ## 5. Pendências
 
-Antes de tratar o site como inteiramente validado para a publicação, ainda é útil:
+Antes de considerar a publicação oficial concluída, ainda é útil:
 
-- Abrir o site em um navegador funcional e conferir os principais fluxos em desktop e celular: menu, navegação por âncoras, Hero/Canvas, seletor, carrosséis, paginação, lightbox e links.
 - Conferir o resultado servido pelo caminho de publicação do GitHub Pages e os recursos locais.
 - Registrar as verificações manuais de acessibilidade e responsividade que forem efetivamente realizadas.
 
@@ -135,4 +134,4 @@ Estas ideias não são funcionalidades atuais nem pré-requisitos conhecidos par
 
 ## 8. Situação para publicação
 
-O projeto tem uma saída estática gerada e não há dependência de build no navegador. Não foi identificada uma barreira técnica conhecida para disponibilizá-lo no GitHub Pages. A publicação oficial ainda não ocorreu. A conferência visual e funcional em navegador segue sem confirmação neste ambiente; deve ser realizada quando houver um navegador de teste funcional.
+O projeto tem uma saída estática gerada e não há dependência de build no navegador. Não foi identificada uma barreira técnica conhecida para disponibilizá-lo no GitHub Pages. A validação manual dos fluxos principais foi confirmada pelo usuário. A publicação oficial ainda não ocorreu e deve ser confirmada no endereço público depois do envio para a branch de publicação.
