@@ -104,7 +104,7 @@ a {
   --bt-fonte-titulo: "Sora", system-ui, sans-serif;
   --bt-fonte-corpo: "Inter", system-ui, sans-serif;
   --bt-fonte-mono: "JetBrains Mono", monospace;
-  --bt-largura-maxima: 1180px;
+  --bt-largura-maxima: 1192px;
   --bt-raio: 14px;
 }
 html {
@@ -601,9 +601,8 @@ body.bt,
 .grade {
 
   display: grid;
-  text-align: center;
   justify-content: center;
-  gap: 52px;
+  gap: 22px;
 }
 
 .grade--2 {
@@ -613,7 +612,7 @@ body.bt,
   background: var(--bt-superficie);
   border: 1px solid var(--bt-linha);
   border-radius: var(--bt-raio);
-  padding: 58px;
+  padding: 38px;
   transition:
     transform 0.25s,
     border-color 0.25s,
@@ -1433,7 +1432,7 @@ html.movimento-pronto
 /* Ajustes de densidade visual exclusivos para desktop. */
 @media (min-width: 1181px) {
   :root {
-    --bt-largura-maxima: 1090px;
+    --bt-largura-maxima: 1181px;
   }
 
   .bt main {
@@ -1566,7 +1565,7 @@ html.movimento-pronto
   }
 
   .conhecimentos {
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     gap: 32px;
   }
 
@@ -1581,7 +1580,7 @@ html.movimento-pronto
 
   .conhecimentos__lista-cartoes {
     gap: 12px;
-    padding-left: 30px;
+    
   }
 
   .conhecimentos__cartao {

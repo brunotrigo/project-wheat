@@ -1,0 +1,159 @@
+<section id="aprendendo" class="secao">
+          <div class="limite-conteudo">
+            <div class="secao__cabecalho" data-revelar="cima">
+              <p class="rotulo">03 — Conhecimentos</p>
+              <h2 class="secao__titulo">O que estou <em>aprendendo</em></h2>
+              <p class="secao__introducao">
+                O que estou aprendendo na prática, onde aplico cada conhecimento
+                e em que etapa estou.
+              </p>
+            </div>
+            <div class="conhecimentos">
+              <aside
+                class="conhecimentos__seletor"
+                aria-label="Habilidades da área escolhida"
+                data-revelar="esquerda"
+              >
+              <img
+                  class="conhecimentos__cursor"
+                  src="assets/icones/cursor-de-mouse.svg"
+                  alt=""
+                  aria-hidden="true"
+                  >
+              <img
+                  class="conhecimentos__cursor__efeito"
+                  src="assets/icones/cursor-efeito1.0.svg"
+                  alt=""
+                  aria-hidden="true"
+                  >
+                <div class="conhecimentos__seletor-cabecalho"> <!-- icone do broto imagem-->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-sprout"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"
+                    ></path>
+                    <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path>
+                    <path d="M5 21h14"></path>
+                  </svg> <!-- incone do broto iamagem-->
+
+                  <span class="conhecimentos__seletor-apoio">Base em formação</span>
+                </div>
+                <label class="conhecimentos__rotulo" for="seletor-conhecimentos">
+                  Área de estudo
+                </label>
+
+                <select id="seletor-conhecimentos" class="conhecimentos__area"> <!-- seletor de opções conteudo -->
+                  <option value="Frontend" selected="">Frontend</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Banco de dados">Banco de dados</option>
+                  <option value="Desenvolvimento de jogos">Desenvolvimento de jogos</option>
+                  <option value="Qualidade e organização">Qualidade e organização</option>
+                </select>
+
+                <div aria-live="polite" aria-atomic="true" class="conhecimentos__resumo">
+
+                  <h3>Frontend</h3>
+                  <ul class="conhecimentos__lista-habilidades" aria-label="Habilidades de Frontend">
+                    <li>HTML5 e CSS3</li>
+                    <li>JavaScript e eventos</li>
+                  </ul>
+
+                </div>
+
+                <span class="conhecimentos__seletor-apoio conhecimentos__seletor-rodape"> Fundamentos → Prática </span>
+              </aside>
+
+              <div class="conhecimentos__lista-cartoes" role="region" aria-label="Detalhes de Frontend" aria-live="polite"  data-revelar="direita">
+                <noscript>
+                  <article class="conhecimentos__cartao" aria-label="HTML5 e CSS3">
+                    <div class="conhecimentos__cartao-cabecalho">
+                      <div class="conhecimentos__cartao-nome">
+                        <span class="conhecimentos__icone" aria-hidden="true">▤</span>
+                        <h3 class="conhecimentos__titulo">HTML5 e CSS3</h3>
+                      </div>
+
+                      <div class="conhecimentos__grupo-status">
+                        <span class="conhecimentos__nivel">Em desenvolvimento</span>
+                      </div>
+
+                    </div>
+                    <p class="cartao__texto">
+                      Estruturo interfaces com HTML e ajusto apresentação e
+                      responsividade com CSS, aplicando esses fundamentos nas
+                      páginas dos dois projetos.
+                    </p>
+                    <dl class="conhecimentos__detalhes">
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a
+                            class="conhecimentos__projeto"
+                            href="https://github.com/brunotrigoa-agente01/calculadora-"
+                          >
+                            Calculadora ↗
+                          </a>
+                          ·
+                          <a
+                            class="conhecimentos__projeto"
+                            href="https://github.com/brunogeass200-ux/aula_game_front"
+                          >
+                            Game ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                  <article class="conhecimentos__cartao" aria-label="JavaScript e eventos">
+                    <div class="conhecimentos__cartao-cabecalho">
+                      <div class="conhecimentos__cartao-nome">
+                        <span class="conhecimentos__icone" aria-hidden="true">▤</span>
+                        <h3 class="conhecimentos__titulo">JavaScript e eventos</h3>
+                      </div>
+
+                      <div class="conhecimentos__grupo-status">
+                        <span class="conhecimentos__nivel">Em desenvolvimento</span>
+                      </div>
+
+                    </div>
+                    <p class="cartao__texto">
+                      Uso JavaScript para conectar controles e atualizações de
+                      interface: eventos de entrada na calculadora e comandos
+                      por teclado ou toque no game.
+                    </p>
+                    <dl class="conhecimentos__detalhes">
+                      <div>
+                        <dt>Na prática</dt>
+                        <dd>
+                          <a
+                            class="conhecimentos__projeto"
+                            href="https://github.com/brunotrigoa-agente01/calculadora-"
+                          >
+                            Calculadora ↗
+                          </a>
+                          ·
+                          <a
+                            class="conhecimentos__projeto"
+                            href="https://github.com/brunogeass200-ux/aula_game_front"
+                          >
+                            Game ↗
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                </noscript>
+              </div>
+            </div>
+          </div>
+        </section>
